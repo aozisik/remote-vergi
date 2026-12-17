@@ -1,7 +1,7 @@
 ---
 title: "302 (KDV 11/1-a) Hizmet İhracatı Faturası: e-Arşiv'de Nasıl Kesilir? (2026)"
 description: "Yurt dışı müşteriye e-Arşiv fatura nasıl kesilir? Senaryo (EARSIVFATURA), Fatura Tipi (ISTISNA), 302 muafiyet kodu, foreign customer VKN 2222222222, döviz kuru. Gerçek alan adları ile adım adım rehber."
-dateModified: "2026-05-07"
+dateModified: "2026-12-17"
 topic: fatura
 navTitle: "302 hizmet ihracatı faturası"
 blurb: "e-Arşiv'de hangi alana ne yazılır, örnekli"
@@ -11,28 +11,30 @@ summary:
   - "Yurt dışı müşteriye e-Fatura değil e-Arşiv fatura kesilir: Senaryo EARSIVFATURA, Fatura Tipi ISTISNA."
   - "Muafiyet sebebi 302 (KDV 11/1-a) seçilir, KDV oranı %0 olur."
   - "Yurt dışı müşterinin VKN alanına 2222222222 yazılır."
-  - "Fatura döviz cinsinden kesilir; hizmet açıklaması İngilizce ve spesifik olmalı."
+  - "Fatura genelde döviz cinsinden kesilir; hizmet açıklaması İngilizce ve spesifik olmalı."
+sources:
+  - label: "3065 sayılı KDV Kanunu 11/1-a (GİB)"
+    url: "https://www.gib.gov.tr"
+  - label: "KDV Genel Uygulama Tebliği II/A-2.2 alıntısı, özelge 586979 (Lexpera)"
+    url: "https://www.lexpera.com.tr/mevzuat/ozelgeler/84974990-130-kdv-5-i-11-2023-148-586979-sayili-ozelge-1"
+  - label: "Özelge 166967 ve transfer şartı (Alomaliye)"
+    url: "https://www.alomaliye.com/2026/04/20/yurt-disi-mukimlere-verilen-hizmetlerde-kazanc-indirimi/"
+  - label: "GİB e-Arşiv Portalı"
+    url: "https://earsivportal.efatura.gov.tr"
 faq:
   - question: "302 istisna kodu nedir?"
-    answer: "302, 3065 sayılı KDV Kanunu'nun 11/1-a maddesi kapsamındaki hizmet ihracatı işlemlerinde kullanılan KDV istisna kodudur. Faturada 'Vergi İstisna Muafiyet Sebebi' alanına '302 - 11/1-a – Hizmet ihracatı (yurtdışındaki müşterilere hizmet)' olarak yazılır ve KDV oranı %0 uygulanır."
-  - question: "Yurt dışı müşteriye e-Fatura mı e-Arşiv mi kesilir?"
-    answer: "Yurt dışı müşteriler Türkiye'deki e-Fatura sistemine kayıtlı olmadığı için onlara e-Arşiv fatura kesilir. Senaryo 'EARSIVFATURA', Fatura Tipi ise 'ISTISNA' seçilir. e-Fatura mükellefi olsanız bile yurt dışına gidecek faturanız e-Arşiv olarak düzenlenir."
-  - question: "Yurt dışı müşterinin VKN'sini nereye yazıyorum?"
-    answer: "Yurt dışı müşteriler için TR vergi kimlik numarası bulunmaz. Bu durumda VKN alanına '2222222222' (10 adet 2) standart yer tutucusu girilir. GİB Portal ve özel entegratörler bu yer tutucuyu otomatik kabul eder. Müşterinin kendi ülkesindeki vergi numarası (VAT ID, EIN, vb.) varsa müşteri açıklamasına ek olarak yazılabilir."
+    answer: "Hizmet ihracatının KDV istisna kodudur; seçilince faturaya KDV eklenmez. Gelir vergisindeki kazanç indiriminin şartları ayrıdır."
   - question: "Faturayı döviz cinsinden mi keseyim?"
-    answer: "Evet. Hizmet ihracatı faturası USD, EUR, GBP gibi yabancı para birimi cinsinden düzenlenir. Para birimi alanı seçildiğinde sistem T.C. Merkez Bankası kurunu otomatik çekip TL karşılığını da gösterir. Tahsilatın da döviz olarak alınması ve banka tarafından düzenlenen DAB veya döviz hesabı dekontu ile belgelenmesi gerekir."
-  - question: "Hizmet açıklaması Türkçe mi İngilizce mi olmalı?"
-    answer: "İngilizce yazmak standart uygulamadır çünkü müşteri Türkçe okumayacaktır. Hizmetin teknik niteliğini açıkça belirten ifadeler kullanılmalıdır: 'Software Development Service', 'UI/UX Design Service', 'Engineering Consulting' gibi. Genel 'consulting services' ifadesi vergi denetiminde sorgulanabilir; spesifik teknik tanım her zaman daha güvenlidir."
+    answer: "Genelde evet, sözleşmedeki para biriminde. Kazanç indirimi için TL ya da döviz fark etmez; önemli olan kazancın tamamının beyanname son tarihine kadar Türkiye'ye gelmesi."
 ---
 
-import CalculatorCTA from '../../components/CalculatorCTA.astro';
 import NextSteps from '../../components/NextSteps.astro';
 
 # 302 Hizmet İhracatı Faturası: e-Arşiv'de Nasıl Kesilir?
 
-Yurt dışı müşterilere hizmet ihracatı faturası **manuel olarak yazılmaz**. Mükellef Logo, Mikro, Paraşüt, Mükellef, Bizmu gibi entegratörler veya **GİB Portal** üzerinden e-Arşiv fatura olarak düzenlenir. Bu sayfa, ekrandaki alanlardan hangisinin ne olduğunu, hangi değerleri seçmeniz gerektiğini ve yapılan en sık hataları açıklar.
+Yurt dışı müşteriye faturayı **GİB e-Arşiv Portalı** ya da bir entegratör (Paraşüt, Logo, Mikro gibi) üzerinden kesersiniz. Bu sayfa hangi alana ne yazacağınızı gösterir.
 
-> Henüz fatura kesebileceğin bir şirketin yok mu? Önce [şahıs şirketi nasıl kurulur](/sahis-sirketi-nasil-kurulur/) rehberine bak. Fatura kestikten sonra ne olacağını [sayfanın sonunda](#sirada-ne-var) adım adım anlatıyoruz.
+> Henüz şirketin yok mu? Önce [şahıs şirketi nasıl kurulur](/sahis-sirketi-nasil-kurulur/) rehberine bak.
 
 <figure class="not-prose my-8 rounded-2xl border border-slate-200 overflow-hidden bg-white">
   <img
@@ -42,134 +44,69 @@ Yurt dışı müşterilere hizmet ihracatı faturası **manuel olarak yazılmaz*
     class="w-full h-auto"
   />
   <figcaption class="px-4 py-3 text-[12px] text-slate-500 border-t border-slate-100 bg-slate-50">
-    Yurt dışı bir müşteriye düzenlenmiş, gerçek bir e-Arşiv 302 faturası (kişisel bilgiler maskelenmiştir). Aşağıda her alanın ne olduğunu ve hangi değeri girmeniz gerektiğini açıklıyoruz.
+    Yurt dışı bir müşteriye düzenlenmiş, gerçek bir e-Arşiv 302 faturası (kişisel bilgiler maskelenmiştir).
   </figcaption>
 </figure>
 
-## e-Fatura mı e-Arşiv mi?
+## Kısa liste
 
-Yurt dışı müşteriler Türkiye'deki **e-Fatura sistemine kayıtlı değildir**, bu yüzden onlara her zaman **e-Arşiv** fatura kesilir. e-Fatura mükellefi olsanız bile bu kural değişmez:
-
-| Senaryo | Müşteri | Belge tipi |
-| --- | --- | --- |
-| Yurt içi B2B (e-Fatura kayıtlı) | TR firma, GİB sisteminde | e-Fatura |
-| Yurt içi B2C / B2B (e-Fatura kayıtlı değil) | TR firma veya gerçek kişi | e-Arşiv |
-| **Yurt dışı (her durumda)** | **Foreign company / individual** | **e-Arşiv** |
-
-## Faturada otomatik dolan alanlar
-
-Aşağıdaki alanlar GİB altyapısı tarafından otomatik atanır; sizin manuel girmenize gerek yoktur:
-
-| Alan | Değer | Açıklama |
-| --- | --- | --- |
-| **Özelleştirme No** | TR1.2.1 | UBL-TR şema sürümü |
-| **Senaryo** | EARSIVFATURA | Yurt dışı müşteri için sabit |
-| **Fatura No** | RV-2026-000001 (örn.) | Sıralı, mükellef tarafından üretilir |
-| **Düzenleme Tarihi/Zamanı** | 30-04-2026 / 10:30:06 | Hizmetin tahakkuk ettiği tarih |
-| **ETTN** | UUID | Elektronik Belge Takip Numarası |
-
-## Fatura Tipi: **ISTISNA** seçin
-
-Bu, **en önemli alan**. e-Arşiv fatura formunda Fatura Tipi olarak şu seçenekler bulunur: `SATIS`, `IADE`, `TEVKIFAT`, `ISTISNA`, `OZELMATRAH`, `IHRACKAYITLI`.
-
-Yurt dışı hizmet ihracatı için **ISTISNA** seçilir. "İhracat" veya "ihracKayıtlı" değil; bunlar mal ihracatı içindir. Hizmet ihracatı her zaman ISTISNA tipi altında 302 koduyla işlenir.
-
-## Müşteri (SAYIN) bilgileri
-
-| Alan | Ne yazılır | Örnek |
-| --- | --- | --- |
-| Unvan | Yurt dışı tüzel/gerçek kişinin tam adı | Acme Inc., Beispiel GmbH |
-| Adres | Tam yurt dışı adres + ülke | Pärnu mnt 148, 11317, Tallinn, Estonia |
-| Ülke | Müşterinin yerleşik olduğu ülke | Estonya, USA, United Kingdom |
-| **VKN** | Yurt dışı müşteri için **`2222222222`** | (10 adet 2, standart yer tutucusu) |
-
-> **Püf nokta:** Yurt dışı müşterilerin TR vergi kimlik numarası olmadığı için GİB Portal ve özel entegratörler **`2222222222`** (10 adet 2) değerini standart yer tutucusu olarak kabul eder. Müşterinin kendi ülkesindeki VAT ID / EIN / TIN numarası varsa müşteri unvanı altına serbest metin olarak ekleyebilirsiniz; ancak VKN alanı her zaman `2222222222` kalır.
-
-## Hizmet kalem bilgileri
-
-| Alan | Değer |
+| Alan | Ne seçilir / yazılır |
 | --- | --- |
-| Sıra No | 1 (her satır için artan) |
-| **Malzeme/Hizmet Açıklaması** | İngilizce teknik tanım: *Software Development Service, UI/UX Design Service, Engineering Consulting* |
-| Miktar | 1 Adet (genellikle) veya saat bazlı |
-| Birim Fiyat | Toplam tutar / miktar |
-| **KDV Oranı** | **%0,00** |
-| **KDV Tutarı** | 0,00 EUR (otomatik) |
-| Mal Hizmet Tutarı | Birim fiyat × miktar |
+| Belge | **e-Arşiv** (yurt dışı müşteri e-Fatura sisteminde değildir) |
+| Senaryo | EARSIVFATURA (otomatik) |
+| **Fatura Tipi** | **ISTISNA** |
+| Müşteri unvanı ve adresi | Yurt dışındaki firmanın tam adı, adresi, ülkesi |
+| **VKN** | **`2222222222`** (10 adet 2) |
+| Hizmet açıklaması | İngilizce ve spesifik: *Software Development Service* |
+| **KDV oranı** | **%0** |
+| Para birimi | Sözleşmedeki para birimi (EUR, USD, GBP) |
+| **Muafiyet sebebi** | **302 - 11/1-a: Hizmet ihracatı** |
 
-## Para birimi ve döviz kuru
+Fatura No, tarih ve ETTN sistem tarafından otomatik atanır.
 
-Para birimi alanına **EUR / USD / GBP** seçtiğinizde sistem T.C. Merkez Bankası kurunu otomatik çekip TL karşılığını gösterir. Manuel kur girmeniz gerekmez; ancak girdiğiniz kurun TCMB ile uyumlu olması zorunludur.
+## Fatura Tipi: ISTISNA
 
-| Alan | Değer | Açıklama |
-| --- | --- | --- |
-| Para Birimi | EUR / USD / GBP | TL **olmaz** |
-| Döviz Kuru | TCMB Resmî Kuru (örn. 50,9294) | Otomatik veya manuel |
-| Mal Hizmet Toplam Tutarı | Döviz cinsinden | EUR |
-| Mal Hizmet Toplam Tutarı (TL) | TL karşılığı | Otomatik hesaplanır |
-| Ödenecek Tutar | Döviz cinsinden | EUR |
+En önemli alan. Hizmet ihracatı için **ISTISNA** seçilir. "IHRACKAYITLI" gibi ihracat tipleri mal ihracatı içindir.
 
-## Kritik alan: Vergi İstisna Muafiyet Sebebi
+## Müşteri ve VKN
 
-Faturanın altında yer alan **Vergi İstisna Muafiyet Sebebi** alanına şu metni **birebir** girin:
+Yurt dışı müşterinin Türk vergi numarası yoktur. VKN alanına **`2222222222`** yazın; portal ve entegratörler bunu kabul eder. Müşterinin kendi VAT ID'si varsa unvanın altına ekleyebilirsiniz.
 
-> **302 - 11/1-a – Hizmet ihracatı (yurtdışındaki müşterilere hizmet)**
+Fatura yurt dışındaki **ana firmaya** kesilir. Türkiye'deki temsilcisine kesilen fatura istisna kapsamına girmez.
 
-Bu metin GİB e-Arşiv altyapısının tanıdığı standart muafiyet açıklamasıdır. Bazı entegratörler dropdown menüden seçtirir; o durumda "302 - 3065 sayılı KDV Kanunu'nun 11/1-a maddesi kapsamında hizmet ihracatı" benzeri seçeneği seçin.
+## Hizmet açıklaması
 
-## Opsiyonel alanlar
+İngilizce ve net yazın: *Software Development Service*, *UI/UX Design Service*. Sadece "consulting" gibi genel ifadeler incelemede soru doğurabilir.
 
-- **Yalnız** (Toplam tutarın yazıyla ifadesi): Bazı entegratörler otomatik üretir
-- **Not**: Hizmet dönemi belirtmek için iyi bir alan: `Time Period: 01.04.2026 - 30.04.2026`
-- **ETTN**: Sistem otomatik atar, müdahale etmeyin
+Hizmet dönemini Not alanına ekleyin: `Time Period: 01.04.2026 - 30.04.2026`.
 
-## Footer (e-Arşiv standartı)
+## Para birimi ve kur
 
-Düzenlenen e-Arşiv faturanın altında otomatik şu satır yer alır:
+Para birimini seçince sistem kuru çekip TL karşılığını gösterir. Kur elle giriliyorsa genelde TCMB döviz alış kuru kullanılır; mali müşavirinizle bir kurda sabitleyin.
 
-> *e-Arşiv izni kapsamında elektronik ortamda iletilmiştir. İrsaliye yerine geçer.*
+Müşteri gerçekten TL ödüyorsa TL fatura da olur. Kazanç indirimini engellemez.
 
-Bu metni kaldırmanıza gerek yoktur; e-Arşiv yasal gerekliliğidir.
+## Muafiyet sebebi
 
-## Yaygın hatalar
+Faturanın altındaki **Vergi İstisna Muafiyet Sebebi** alanına:
 
-> **Hata 1:** Fatura Tipi olarak "İhracat" veya "İhracKayıtlı" seçmek.
-> **Doğrusu:** Hizmet ihracatı için **ISTISNA** seçilir; ihracat tipleri sadece mal (gümrük çıkışı) ihracatı içindir.
+> **302 - 11/1-a: Hizmet ihracatı (yurtdışındaki müşterilere hizmet)**
 
-> **Hata 2:** Müşteri VKN'sine boş bırakmak veya rastgele rakam yazmak.
-> **Doğrusu:** Yurt dışı müşteri için her zaman **`2222222222`** (10 adet 2) yer tutucusu kullanılır.
+Entegratör listeden seçtiriyorsa 302 kodlu seçeneği seçin. 301 değil: o mal ihracatının kodudur.
 
-> **Hata 3:** Faturayı TL üzerinden kesmek.
-> **Doğrusu:** Para birimi USD/EUR/GBP gibi döviz olmalı; TL otomatik karşılık olarak gösterilir.
+## Ödeme gelince
 
-> **Hata 4:** Hizmet açıklamasında "consulting" gibi genel ifade kullanmak.
-> **Doğrusu:** Spesifik teknik tanım yazın: "Software Development", "UI/UX Design", "Architectural Engineering Services". Vergi denetiminde net niyet beyanı için kritik.
+KDV istisnası faturayla belgelenir; beyan için ödemenin gelmiş olması gerekmez. Ödeme gelince:
 
-> **Hata 5:** Vergi İstisna Muafiyet Sebebi alanını boş bırakmak veya yanlış kod (301, 304) seçmek.
-> **Doğrusu:** **302 - 11/1-a – Hizmet ihracatı**. 301 mal ihracatı, 304 yolcu beraberi eşya ihracatıdır.
+1. Döviz TL'ye çevrilirse banka <Terim id="dab">DAB</Terim> düzenler.
+2. Döviz hesapta kalırsa gelen havalenin dekontu aynı işi görür.
+3. DAB veya dekontu faturayla birlikte saklayın.
 
-> **Hata 6:** Müşterinin Türkiye'deki temsilcisi/iştiraki adına fatura kesmek.
-> **Doğrusu:** Fatura, yurt dışı mukim **ana firma** adına düzenlenmelidir. TR temsilcisi adına kesilen fatura istisna kapsamına girmez.
+> **İki ayrı kural:** **Gelir vergisi** için kazancın tamamı beyanname son tarihine kadar Türkiye'ye gelmeli; Wise veya Payoneer bakiyesi sayılmaz. **KDV iadesi** ise bedel Türkiye'ye geldikten sonra alınır.
 
-## Tahsilat ve dosyalama
+## KDV beyannamesinde
 
-Fatura kesildikten sonra ödeme tahsil edildiğinde:
-
-1. Banka, dövizi TL'ye çevirirken **Döviz Alım Belgesi (DAB)** düzenler; bu belge istisnanın kanıtıdır.
-2. Bedeli döviz hesabında tutmaya devam ederseniz **döviz hesabı dekontu** kabul edilir.
-3. DAB veya dekont, fatura ile birleştirilerek dosyalanır; YMM denetiminde gerekir.
-
-> **Önemli:** Hizmet ihracatı bedeli **yıllık beyanname verme süresine kadar** Türkiye'ye getirilmelidir. Geç getirilen tutarlar istisna dışı kalabilir.
-
-## KDV beyannamesinde gösterimi
-
-Aylık KDV beyannamesinde:
-
-- **Tablo 8 - İstisnalar**: hizmet ihracatı tutarı **302 satırı**na yazılır
-- KDV iade talep ediliyorsa **Tablo 6**'ya iade hesabı dahil edilir
-- Yıllık beyannamede (gelir veya kurumlar vergisi) **kazanç indirimi tutarı** %100 olarak gösterilir
-
-KDV iade talebinde bulunulacaksa faturalara karşılık gelen DAB ve banka dekontları, sözleşmeler ve döviz çıkış belgeleri YMM tarafından kontrol edilir.
+Hizmet bedelini mali müşaviriniz aylık KDV beyannamesinde istisnalar bölümünde **302 koduyla** gösterir. Yüklenilen KDV'nin iadesini isterseniz tutar aynı yerde belirtilir. Kazanç indirimi ise ayrı olarak yıllık gelir vergisi beyannamesinde gösterilir.
 
 <div id="sirada-ne-var" class="scroll-mt-24" />
 
@@ -200,10 +137,3 @@ KDV iade talebinde bulunulacaksa faturalara karşılık gelen DAB ve banka dekon
     },
   ]}
 />
-
-## Kaynaklar
-
-- [3065 sayılı KDV Kanunu 11/1-a](https://www.gib.gov.tr): Hizmet ihracatı istisnası
-- [GİB e-Belge Portalı](https://earsivportal.efatura.gov.tr): Resmî e-Arşiv portalı
-- [Hizmet İhracatı Rehberi (Remote Vergi)](/hizmet-ihracati/)
-- [Hizmet İhracatı İstisnası ve YMM Tasdiki](/hizmet-ihracati-istisnasi/)

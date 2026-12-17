@@ -1,159 +1,97 @@
 ---
 title: "Hizmet İhracatı Nedir? 2026 Vergi İstisnası ve Uygulama Rehberi"
-description: "Hizmet ihracatı 2026 mevzuatı: %100 kazanç istisnası, KDV 302 kodu, YMM tasdik raporu eşikleri ve uygulama şartları. Yazılımcılar, mühendisler ve serbest meslek erbabı için kapsamlı rehber."
-dateModified: "2026-05-07"
+description: "Hizmet ihracatı 2026: %100 kazanç indirimi, KDV 302 kodu, YMM tasdik eşiği ve uygulama şartları. Yazılımcılar, mühendisler ve serbest meslek erbabı için kısa rehber."
+dateModified: "2026-12-17"
 topic: baslangic
 navTitle: "Hizmet ihracatı rehberi"
 blurb: "2026 mevzuatı ve %100 kazanç indiriminin temelleri"
 order: 1
 personas: [yazilimci, mobil, oyun, hizmet]
+sources:
+  - label: "Gelir Vergisi Kanunu md. 89/1-13 (hizmet listesi ve transfer şartı)"
+    url: "https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf"
+  - label: "11257 sayılı Cumhurbaşkanı Kararı (RG 30.04.2026): %100 oran"
+    url: "https://www.resmigazete.gov.tr/eskiler/2026/04/20260430.htm"
+  - label: "49 Sıra No'lu SMMM ve YMM Kanunu Genel Tebliği (YMM tasdiki)"
+    url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-8.htm"
+  - label: "Özelge 166967 ve transfer şartı (Alomaliye, 20.04.2026)"
+    url: "https://www.alomaliye.com/2026/04/20/yurt-disi-mukimlere-verilen-hizmetlerde-kazanc-indirimi/"
 faq:
   - question: "Hizmet ihracatı nedir?"
-    answer: "Türkiye'de yerleşik bir kişi veya kurumun, yurt dışında yerleşik bir müşteriye sunduğu ve faydalanılan yer yurt dışı olan hizmettir. KDV Kanunu 11/1-a maddesi ve KDV Genel Tebliği'nin II/A-2 bölümünde tanımlanır. Yazılım, mühendislik, mimarlık, tasarım, danışmanlık, çağrı merkezi ve veri saklama gibi hizmetler kapsama girer."
-  - question: "Hizmet ihracatında 2026'da neler değişti?"
-    answer: "30 Nisan 2026 tarihli Resmî Gazete'de yayımlanan 11257 sayılı Cumhurbaşkanı Kararı ile yurt dışına verilen yazılım, mühendislik, mimarlık, tasarım, eğitim ve sağlık hizmetlerinde uygulanan kazanç indirimi oranı %80'den %100'e yükseltilmiş ve 1 Ocak 2026 itibarıyla yürürlüğe girmiştir. Şartlar sağlandığında kazancın tamamı gelir/kurumlar vergisinden istisna edilebilir."
+    answer: "Türkiye'den yurt dışındaki bir müşteriye verilen ve yurt dışında yararlanılan hizmettir. Kanunda sayılan hizmetlerde 2026'da kazancın %100'ü vergiden düşülür."
   - question: "Hizmet ihracatı şartları nelerdir?"
-    answer: "Dört temel şart vardır: (1) Müşteri yurt dışında yerleşik (mukim) olmalı, (2) Hizmetten münhasıran yurt dışında yararlanılmalı, (3) Fatura yurt dışı müşteri adına ve 302 (KDV 11/1-a) istisna kodu ile %0 KDV uygulanarak kesilmeli, (4) Hizmet bedelinin tamamı beyanname verme süresine kadar Türkiye'deki banka hesabına transfer edilmeli. Para birimi TL veya döviz olabilir; özelge 166967 her iki durumda indirimden yararlanılabileceğini netleştirmiştir. KDV %0 fatura uygulamasında ise klasik yorum döviz girişi ve döviz alım belgesi (DAB) ister."
-  - question: "Hizmet ihracatı KDV istisna kodu nedir?"
-    answer: "KDV beyannamesinde ve e-Faturada kullanılacak istisna kodu 302'dir. Bu kod, 3065 sayılı KDV Kanunu'nun 11/1-a maddesi kapsamındaki hizmet ihracatı işlemlerinde uygulanır. Faturada KDV oranı %0 olarak gösterilir; tahsil edilen KDV bulunmadığı için yüklenilen KDV iade alınabilir."
+    answer: "Müşteri yurt dışında olmalı, hizmetten yalnızca yurt dışında yararlanılmalı ve belge onun adına düzenlenmeli. Kazancın tamamı beyanname tarihine kadar Türkiye'ye gelmeli; TL ya da döviz fark etmez."
   - question: "YMM tasdik raporu ne zaman zorunludur?"
-    answer: "49 Sıra No'lu Vergi Usul Kanunu Genel Tebliği uyarınca, yıllık hizmet ihracatı kazanç indirim tutarı 500.000 TL'yi aştığında veya toplam istisna ve indirimler 1.000.000 TL'yi aştığında YMM tasdik raporu zorunludur. Rapor, yıllık beyanname verme süresinden itibaren 2 ay içinde vergi dairesine ibraz edilmelidir; süresinde ibraz edilmezse istisna iptal edilir ve asgari 400.000 TL özel usulsüzlük cezası uygulanır."
+    answer: "2026 kazançlarında indirim tutarı 560.000 ₺'yi aşarsa (2025: 500.000 ₺). Eşik ciroya değil indirim tutarına bakar."
 ---
 
 import CalculatorCTA from '../../components/CalculatorCTA.astro';
 
 # Hizmet İhracatı Nedir? 2026 Vergi İstisnası Rehberi
 
-**Hizmet ihracatı**, Türkiye'de yerleşik bir kişi ya da kurumun yurt dışındaki bir müşteriye sunduğu ve faydalanılan yerin Türkiye dışında olduğu hizmettir. Yurt dışı firmalara yazılım, mühendislik, tasarım, danışmanlık veya benzeri hizmetler veren herkes (şahıs şirketi, serbest meslek erbabı veya sermaye şirketi) bu kapsamda değerlendirilir.
+**Hizmet ihracatı**, Türkiye'den yurt dışındaki bir müşteriye verilen ve yurt dışında yararlanılan hizmettir.
 
-30 Nisan 2026 tarihli **11257 sayılı Cumhurbaşkanı Kararı** ile uygulanan kazanç indirimi oranı %80'den **%100'e** yükseltildi ve 1 Ocak 2026 itibarıyla yürürlüğe girdi. Şartlar sağlandığında, hizmet ihracatından elde edilen kazancın **tamamı** gelir veya kurumlar vergisinden istisna tutulabilir.
+2026'dan itibaren kanunda sayılan hizmetlerde kazancın **<Fact name="hizmetIhracatiIndirimi" />**'ü vergiden düşülür (2025'te %80'di). Şahıs şirketi, serbest meslek ve sermaye şirketi için aynıdır.
 
 <CalculatorCTA />
 
-## Hizmet ihracatı kapsamına giren hizmetler
+## Hangi hizmetler kapsamda?
 
-3065 sayılı **KDV Kanunu'nun 11/1-a maddesi** ve KDV Genel Uygulama Tebliği'nin II/A-2 bölümü kapsamında, aşağıdaki hizmetler şartlar sağlandığı sürece hizmet ihracatı sayılır:
+İki ayrı kural var, karıştırmayın:
 
-- **Yazılım hizmetleri**: uzaktan kod yazımı, custom development, SaaS abonelikleri, IT outsourcing
-- **Mühendislik ve mimarlık**: proje çizimi, statik hesap, saha danışmanlığı (yurt dışı projelerde)
-- **Tasarım hizmetleri**: UI/UX, endüstriyel tasarım, grafik tasarım
-- **Danışmanlık ve eğitim**: yönetim danışmanlığı, online eğitim, kurumsal koçluk
-- **Çağrı merkezi ve veri saklama**: yurt dışı müşterilere yönelik hizmetler
-- **Tıbbi raporlama, ürün testi, sertifikasyon**: laboratuvar bazlı yüksek katma değerli hizmetler
+- **KDV istisnası:** Müşteri ve yararlanma yurt dışındaysa hizmetin türü önemli değil. Faturaya KDV eklenmez.
+- **%100 kazanç indirimi:** Yalnızca kanunda sayılan hizmetler: mimarlık, mühendislik, tasarım, yazılım, tıbbi raporlama, muhasebe kaydı, çağrı merkezi, ürün testi, sertifikasyon, veri saklama/işleme/analizi, belirlenen mesleki eğitim alanları, bakanlık izniyle yürütülen eğitim ve sağlık.
 
-Bu listenin önemli bir tamamlayıcısı: **kazanç indirimi** (gelir vergisi tarafı) yalnızca sayılı meslekleri kapsar. Tebliğ kapsamında özellikle **yazılım, mühendislik, mimarlık, tasarım, eğitim ve sağlık** hizmetleri için %100 kazanç indirimi uygulanır.
+Çeviri, yönetim danışmanlığı, koçluk listede yok: KDV eklenmez ama kazanç normal tarifeyle vergilenir. Sınırda bir işiniz varsa: [istisna rehberi](/hizmet-ihracati-istisnasi/).
 
-## 2026 mevzuatı: %100 kazanç indirimi
+## İndirimin 4 şartı
 
-| Madde | Düzenleme | 2025'e kadar | 2026'dan itibaren |
-| --- | --- | --- | --- |
-| Kazanç indirimi oranı | GVK Mük. 20/B, KVK 10/ğ | %80 | **%100** |
-| Yürürlük tarihi | 11257 sayılı Karar |  | 1 Ocak 2026 |
-| KDV istisnası | KDV K. 11/1-a (302) | %0 | %0 (değişmedi) |
-| YMM tasdiki eşiği | 49 No'lu VUK Tebliği |  | 500.000 ₺ / 1.000.000 ₺ |
+1. **Müşteri yurt dışında yerleşik.** Bunu sözleşme ve müşterinin vergi numarası (VAT ID, EIN) ile gösterebilirsiniz.
+2. **Hizmetten yalnızca yurt dışında yararlanılıyor.** Türkiye'deki bir şube veya proje için yapılan iş kapsam dışı.
+3. **Belge yurt dışındaki müşteri adına.** Şahıs şirketinde e-Arşiv fatura, serbest meslekte makbuz. KDV eklenmez, 302 kodu seçilir.
+4. **Kazancın tamamı Türkiye'de.** Yıllık beyanname tarihine kadar Türkiye'deki banka hesabına gelmeli. TL ya da döviz fark etmez. Bir kısmı dışarıda kalırsa indirimin tamamını kaybedebilirsiniz.
 
-%100 oranı, Cumhurbaşkanı Kararı'nda sayılan **yazılım, mühendislik, mimarlık, tasarım, eğitim ve sağlık** hizmetleri için geçerlidir. Diğer hizmet ihracatı türleri (örn. çağrı merkezi, veri saklama) eski oran üzerinden değerlendirilebilir; mesleğinizin kapsama dahil olup olmadığını mali müşavirinizle teyit etmenizi öneririz.
+> Wise, Payoneer veya Deel bakiyesi Türkiye'ye getirilmiş sayılmaz. Parayı Türkiye'deki banka hesabınıza çekin. Detay: [Yurtdışından Ödeme Alma](/yurtdisindan-odeme-alma/).
 
-## İstisnadan yararlanmanın 4 şartı
+## KDV: 302 kodu
 
-KDV ve gelir/kurumlar vergisi istisnasından yararlanmak için aşağıdaki dört şartın **birlikte** sağlanması gerekir.
+Faturaya KDV eklenmez, istisna kodu **302** seçilir. İş için ödediğiniz KDV'yi (ekipman, lisans) iade alabilirsiniz; bunun için paranın Türkiye'ye geldiğini dekont veya <Terim id="dab">DAB</Terim> ile göstermeniz gerekir.
 
-### 1. Müşteri yurt dışında yerleşik (mukim) olmalı
+Örnek fatura: [302 Fatura Örneği](/302-11-1-a-fatura-ornegi/).
 
-Hizmet, Türkiye'de iş yeri, ikametgâhı veya kanuni merkezi bulunmayan bir kişi ya da kuruma verilmelidir. Müşterinin yurt dışı mukimliğini belgelemek için sözleşme, müşteri kayıt belgesi (örn. ABD'de SS-4, AB'de VAT ID) veya yurt dışı vergi idaresinden alınmış mukimlik belgesi kullanılabilir.
+## YMM tasdik raporu
 
-### 2. Hizmetten yurt dışında yararlanılmalı
-
-Hizmetin sonucundan **münhasıran yurt dışında** faydalanılması şarttır. Yurt dışı müşteri Türkiye'deki bir iş veya proje için sizden hizmet alıyorsa, faydalanma yurt içi sayılır ve istisna uygulanmaz.
-
-### 3. Fatura yurt dışı müşteri adına kesilmeli (302 kodu)
-
-Hizmet bedeli, yurt dışındaki müşteri adına düzenlenen ve **KDV oranı %0** olarak belirtilen e-Fatura ile belgelenmelidir. Faturada **302 (KDV 11/1-a) istisna kodu** kullanılır. Faturanın Türkiye'deki bir iştirak, temsilci veya proje ofisi adına kesilmesi durumunda istisna uygulanamaz.
-
-### 4. Bedel Türkiye'ye transfer edilmeli (TL veya döviz)
-
-Hizmet bedelinin **tamamı**, yıllık beyannamenin verilmesi gereken tarihe kadar Türkiye'deki bir banka hesabına transfer edilmelidir. Burada iki ayrı vergi tarafını ayırmak gerekir:
-
-- **Gelir / kurumlar vergisi %100 kazanç indirimi açısından:** Para birimi TL veya döviz olabilir; özelge 03.02.2023 / 166967 her iki halde de indirimden yararlanılabileceğini açıkça belirtir. Asıl şart kazancın **tamamının** beyanname son tarihine kadar Türkiye'ye transfer edilmiş olmasıdır. Kısmi transferde indirim hakkı düşer.
-- **KDV %0 fatura ve KDV iadesi açısından:** Klasik yorum döviz girişi ve döviz alım belgesi (DAB) ister. KDV iadesi talep ediyorsanız döviz girişi zorunludur. KDV %0 uygulaması TL girişinde mali müşavir yorumuna açık bir alandır.
-
-> Önemli: Wise, Payoneer veya Deel gibi aracı platformlarda tuttuğunuz bakiye Türkiye'ye getirilmiş sayılmaz. Bedeli Türkiye'deki banka hesabınıza çekmeniz gerekir. Detay: [Yurtdışından Ödeme Alma](/yurtdisindan-odeme-alma/).
-
-## KDV istisnası: 302 kodu ve iade hakkı
-
-Hizmet ihracatı işlemleri **3065 sayılı KDV Kanunu'nun 11/1-a maddesi** kapsamında KDV'den istisnadır. Faturada:
-
-- **KDV oranı:** %0
-- **İstisna kodu:** 302
-- **Açıklama satırı:** "KDVK 11/1-a kapsamında hizmet ihracatı"
-
-Bu işlemler için tahsil edilen KDV bulunmadığından, hizmet üretiminde yüklenilen KDV (yazılım lisansı, ekipman, altyapı vb.) **iade alınabilir**. KDV iadesi başvuruları için ayrı bir dosya hazırlanır ve genellikle yeminli mali müşavir tasdiki gerekir.
-
-Detaylı fatura örneği ve tebliğ açıklaması için: [302 (KDV 11/1-a) Fatura Örneği](/302-11-1-a-fatura-ornegi/).
-
-## YMM tasdik raporu zorunluluğu
-
-**49 Sıra No'lu Vergi Usul Kanunu Genel Tebliği** ile 1 Ocak 2026 itibarıyla istisna ve indirimler için YMM tasdik raporu zorunluluğu getirildi.
-
-| Eşik | Tutar | Kapsamı |
+| | 2025 kazançları | 2026 kazançları |
 | --- | --- | --- |
-| Yıllık hizmet ihracatı indirim tutarı | **500.000 ₺** | Bu tutarı aşarsa YMM tasdiki zorunlu |
-| Toplam istisna ve indirimler | **1.000.000 ₺** | Bu tutarı aşarsa YMM tasdiki zorunlu |
-| İbraz süresi | 2 ay | Beyanname verme süresinden itibaren |
-| Süresinde ibraz edilmezse | İstisna iptal | + asgari 400.000 ₺ özel usulsüzlük cezası |
+| Tek indirim kalemi | 500.000 ₺ | <Fact name="ymmIndirimEsigi" /> |
+| Tüm indirimlerin toplamı | 1.000.000 ₺ | <Fact name="ymmToplamEsik" /> |
 
-Eşik kontrolü, **kazanç indirimi tutarı** üzerinden yapılır (toplam ciro değil). Örneğin yıllık kazancınız 800.000 ₺ ise %100 indirim sonrası 800.000 ₺ tutarı 500.000 ₺ eşiğini aştığı için YMM tasdiki zorunludur.
+İndirim tutarınız eşiği aşarsa <Terim id="ymm">YMM tasdik raporu</Terim> zorunlu. Eşik **ciroya değil indirim tutarına** bakar: giderler düştükten sonra 800.000 ₺ kazancınız varsa indirim de 800.000 ₺'dir ve rapor gerekir.
 
-YMM ücretleri, yıllık beyanname dönemine bağlı olarak 25.000–60.000 ₺ aralığında değişebilir. Bu maliyet, vergi avantajınızdan elde ettiğiniz tasarrufa karşı bir maliyet olarak dikkate alınmalıdır; [hesaplayıcımız](/) bu kalemi otomatik olarak hesaba katar.
+Rapor beyanname ile ya da sonraki 2 ay içinde verilir. Geç kalırsanız indirim kaybedilebilir ve en az <Fact name="ymmCezaAsgari" /> ceza kesilir. YMM ücreti piyasada yıllık 40.000–60.000 ₺. Ayrıntı: [YMM tasdik ücreti](/ymm-tasdik-ucreti/).
 
-## Şahıs şirketi mi, serbest meslek erbabı mı?
+## Şahıs şirketi mi, serbest meslek mi?
 
-Hizmet ihracatı %100 istisnası **her iki yapı için de** geçerlidir; ancak hangi yapıda kayıt yaptıracağınız mesleğinize bağlıdır:
+İndirim ikisinde de geçerli. Kişisel uzmanlığa dayanan, tek başına yaptığınız iş genelde <Terim id="serbest-meslek">serbest meslek</Terim> (makbuz keser); ekip, ekipman veya ürün satışı ağırlıklıysa <Terim id="sahis-sirketi">şahıs şirketi</Terim> (fatura keser).
 
-- **Serbest meslek erbabı:** Vergi Usul Kanunu'nda sayılan meslek mensupları (mühendis, mimar, doktor, avukat, mali müşavir, sanatçı vb.). Serbest meslek makbuzu düzenler.
-- **Şahıs şirketi (ticari kazanç):** Yazılımcı, dijital tasarımcı, içerik üreticisi, dijital pazarlamacı gibi meslekler. e-Fatura/e-Arşiv ile fatura düzenler.
-
-Detaylı karar matrisi ve gider farklarını içeren karşılaştırma yakında bu sayfada eklenecek.
-
-## Vergi yükünü hesaplayın
-
-%100 kazanç istisnası, gerçek vergi yükünüzü ne kadar düşürür? Türkiye'de hesaplamada dikkate alınacak gider kalemleri (Bağ-Kur primi, damga vergisi, muhasebe gideri, YMM tasdiki) hâlâ vergi sonrası kazancınızı etkiler.
+2026 TÜRMOB asgari aylık mali müşavir ücreti (İstanbul): serbest meslek <Fact name="smmmAsgariAylik" />, şahıs şirketi <Fact name="smmmAsgariIsletme" />. Piyasa genelde daha yüksek. Kararı mali müşavirinizle verin; kuruluş için: [Şahıs Şirketi Nasıl Kurulur](/sahis-sirketi-nasil-kurulur/).
 
 <CalculatorCTA />
 
-## Sıkça sorulan sorular
+## Sık sorulanlar
 
-### Yurt dışından gelen ödeme döviz olmak zorunda mı?
+### App Store ve Google Play geliri de kapsamda mı?
 
-Hayır, gelir/kurumlar vergisi %100 kazanç indirimi açısından TL veya döviz fark etmez. Özelge 03.02.2023 / 166967: "Yurt dışından elde edilen gelirin döviz cinsinden veya TL cinsinden tahsil edilmesi halinin indirim uygulamasını engeli bulunmamaktadır." Tek koşul, kazancın tamamının beyanname verme süresine kadar Türkiye'ye transfer edilmesidir. KDV %0 fatura uygulaması ve KDV iadesi tarafında ise döviz girişi ve DAB klasik yorumda hâlâ önemli; mali müşavirinizle teyit alın.
+KDV tarafı klasik hizmet ihracatı. Uygulamanız Türkiye'de de kullanılıyorsa GİB kazanç indirimini kabul etmiyor. Detay: [App Store ve Google Play Vergisi](/app-store-play-store-vergi/).
 
-### Wise / Payoneer üzerinden gelen ödemeler kabul ediliyor mu?
+### Faturayı TL kesebilir miyim?
 
-Aracı platformların kendi bakiyesinde tutulan tutarlar Türkiye'ye getirilmiş sayılmaz. Ödemelerin nihai olarak **Türk bankası hesabınıza döviz olarak** geçmesi ve DAB düzenlenmesi gerekir. Upwork bakiyesi için detay: [Upwork Vergisi](/upwork-vergi/).
+Yaygın uygulama döviz cinsinden kesip TL karşılığını göstermek. İndirim açısından ödemenin TL ya da döviz gelmesi fark etmez.
 
-### App Store ve Google Play geliri de bu kapsamda mı?
+### Sözleşmemde "consulting" yazıyor, sorun olur mu?
 
-Evet, ama bir farkla. Faturayı milyonlarca son kullanıcıya değil, ödemeyi yapan İrlanda tüzel kişisine (Apple Distribution International Ltd. veya Google Ireland Ltd.) tek bir aylık e-Arşiv olarak kesersiniz. KDV tarafı klasik hizmet ihracatıdır. %100 kazanç indirimi tarafında ise "münhasıran yurt dışında faydalanılma" şartı tartışmalıdır; Türkiye'de de uygulamayı kullanan son kullanıcı varsa, 30.01.2026 tarihli özelge indirimin tamamını reddeder. Detay: [App Store ve Google Play Vergisi](/app-store-play-store-vergi/).
-
-### Faturayı TL olarak kesebilir miyim?
-
-Hayır. Hizmet ihracatı faturası **döviz cinsinden** düzenlenir ve T.C. Merkez Bankası kuru üzerinden TL karşılığı gösterilir.
-
-### Genç girişimci istisnası ile birlikte kullanılabilir mi?
-
-Genç girişimci istisnası (3 yıl, yıllık 400.000 ₺) %100 hizmet ihracatı istisnasından **yararlanan** mükellefler için ek bir avantaj sağlamaz, çünkü kazancınız zaten tamamen gelir vergisinden istisnadır. Ayrıca 1 Ocak 2026 sonrası işe başlayanlar için Bağ-Kur prim desteği kaldırılmıştır.
-
-### Sözleşmemde "consulting" yazıyor, yine de istisna mı?
-
-Sözleşmede ve faturada hizmetin **niteliğinin** açıkça belirtilmesi önemlidir. "software development", "web design", "engineering services" gibi spesifik teknik tanımlar, vergi denetimlerinde istisna kapsamına girip girmediğinizi belirler. Genel "consulting" ifadesi tek başına yeterli değildir.
-
-## Kaynaklar
-
-- [Gelir İdaresi Başkanlığı](https://www.gib.gov.tr): resmî mevzuat
-- [11257 sayılı Cumhurbaşkanı Kararı (RG 30.04.2026)](https://www.alomaliye.com/2026/01/27/yurtdisi-hizmet-ihraci-istisnasinda-yeni-donem/): %100 oran
-- [49 No'lu VUK Genel Tebliği](https://www.alomaliye.com/2025/12/30/istisna-ve-indirimler-icin-ymm-tasdik-raporu-zorunlulugu/): YMM tasdik zorunluluğu
-- [3065 sayılı KDV Kanunu 11/1-a](https://www.gib.gov.tr): hizmet ihracatı KDV istisnası
+Danışmanlık listede yok. İşiniz yazılım veya tasarımsa sözleşmede ve faturada bunu somut yazın ("software development" gibi).
 
 ---
 
-*Bu içerik bilgilendirme amaçlıdır ve mali danışmanlık hizmeti yerine geçmez. Vergi planlamanız için bir mali müşavire başvurunuz.*
+*Bu içerik bilgilendirme amaçlıdır, mali danışmanlık yerine geçmez.*

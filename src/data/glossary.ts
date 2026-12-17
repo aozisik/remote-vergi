@@ -15,7 +15,7 @@ export const glossary: Term[] = [
     term: 'Hizmet ihracatı',
     short:
       'Türkiye\'den yurt dışındaki bir müşteriye verdiğin ve müşterinin yurt dışında faydalandığı hizmet.',
-    long: 'Yazılım geliştirme, tasarım, mühendislik gibi işleri yurt dışındaki bir şirkete veya kişiye yapıp döviz karşılığı fatura kestiğinde hizmet ihraç etmiş olursun. Şartları sağlarsan kazancının tamamını vergi matrahından düşebilirsin.',
+    long: 'Yazılım geliştirme, tasarım, mühendislik gibi işleri yurt dışındaki bir şirkete veya kişiye yapıp ona fatura kestiğinde hizmet ihraç etmiş olursun. Şartları sağlarsan 2026\'da kazancının tamamını vergi matrahından düşebilirsin. KDV tarafında ayrı bir istisna (302 kodu) ve ayrı şartlar vardır.',
     guide: '/hizmet-ihracati/',
   },
   {
@@ -23,7 +23,7 @@ export const glossary: Term[] = [
     term: 'Kazanç indirimi',
     short:
       'Hizmet ihracatı kazancının 2026\'da %100\'ünü vergi matrahından düşebilmen; şartlar sağlanırsa bu kazanca gelir vergisi çıkmaz.',
-    long: 'Halk arasında "%100 istisna" denir. 2025\'te oran %80\'di, 11257 sayılı Cumhurbaşkanı Kararı ile 2026\'dan itibaren %100 oldu. Şartlar: müşteri yurt dışında, hizmetten yurt dışında faydalanılıyor ve kazancın tamamı beyanname tarihine kadar Türkiye\'ye getirilmiş.',
+    long: 'Halk arasında "%100 istisna" denir; 2025\'te oran %80\'di. Şartlar: müşteri yurt dışında, hizmetten yalnızca yurt dışında yararlanılıyor ve kazancın tamamı beyanname son tarihine kadar Türkiye\'ye getirilmiş. TL ya da döviz fark etmez; Wise veya Payoneer bakiyesi sayılmaz.',
     guide: '/hizmet-ihracati-istisnasi/',
   },
   {
@@ -36,14 +36,14 @@ export const glossary: Term[] = [
     id: 'beyanname',
     term: 'Beyanname',
     short:
-      'Vergi dairesine kazancını veya işlemlerini bildirdiğin form. Yıllık gelir vergisi beyannamesi her yıl mart ayında verilir.',
+      'Vergi dairesine kazancını veya işlemlerini bildirdiğin form; yıllık gelir vergisi beyannamesi mart ayında verilir.',
   },
   {
     id: 'gecici-vergi',
     term: 'Geçici vergi',
     short:
       'Yıl içinde üçer aylık dönemlerin kazancı üzerinden peşin ödenen vergi; yıl sonunda yıllık vergiden düşülür.',
-    long: '7566 sayılı Kanun ile 4. dönem geri geldi; artık yılda dört kez verilir: 17 Mayıs, 17 Ağustos, 17 Kasım ve 17 Şubat. Kazancı ilgili tarihe kadar Türkiye\'ye getirdiysen hizmet ihracatı indirimi geçici vergide de uygulanabilir.',
+    long: 'Yılda dört kez verilir: 17 Mayıs, 17 Ağustos, 17 Kasım ve 17 Şubat. Kazancı o tarihe kadar Türkiye\'ye getirdiysen hizmet ihracatı indirimi geçici vergide de uygulanır.',
     guide: '/vergi-takvimi/',
   },
   {
@@ -58,7 +58,7 @@ export const glossary: Term[] = [
     term: 'YMM tasdik raporu',
     short:
       'Yeminli Mali Müşavirin kazanç indirimini doğru uyguladığını onayladığı rapor; indirim tutarı eşiği aşarsa zorunlu.',
-    long: '2026\'da yıllık hizmet ihracatı indirim tutarı 500.000 ₺\'yi veya toplam istisna ve indirimler 1.000.000 ₺\'yi aşarsa gerekir. Beyanname süresinden itibaren 2 ay içinde verilmezse indirim kaybedilir ve ceza kesilir.',
+    long: 'Eşik ciroya değil indirim tutarına bakar: 2026 kazançları için 560.000 ₺ (toplam 1.120.000 ₺), 2025 için 500.000 ₺. Rapor süresinde verilmezse indirim kaybedilebilir ve en az 400.000 ₺ ceza kesilir. Ücreti piyasada yıllık 40.000–60.000 ₺.',
     guide: '/ymm-tasdik-ucreti/',
   },
   {
@@ -66,14 +66,14 @@ export const glossary: Term[] = [
     term: 'Bağ-Kur (4-B)',
     short:
       'Kendi işini yapanların, örneğin şahıs şirketi sahiplerinin, ödediği sosyal güvenlik primi.',
-    long: 'Şahıs şirketi açtığın gün Bağ-Kur tescilin otomatik başlar ve aylık prim tahakkuk eder. Emeklilik ve sağlık güvencen buradan gelir.',
+    long: 'Vergi kaydın açılınca Bağ-Kur tescilin otomatik başlar. 2026\'da asgari prim aylık 11.808,23 ₺; zamanında öder ve borcun yoksa 5 puan indirimle 10.156,73 ₺ ödersin.',
     guide: '/sahis-sirketi-maliyet/',
   },
   {
     id: 'sahis-sirketi',
     term: 'Şahıs şirketi',
     short:
-      'Tek kişilik ticari işletme. Ayrı bir tüzel kişiliği yoktur; kazanç doğrudan senin gelirin sayılır.',
+      'Ayrı tüzel kişiliği olmayan tek kişilik ticari işletme; kazancı doğrudan senin gelirin sayılır.',
     guide: '/sahis-sirketi/',
   },
   {
@@ -81,72 +81,74 @@ export const glossary: Term[] = [
     term: 'Serbest meslek',
     short:
       'Kişisel uzmanlığa dayanan işlerin bağımsız yapılması; fatura yerine serbest meslek makbuzu düzenlenir.',
-    long: 'Hangi yapının (serbest meslek mi, şahıs şirketi mi) uygun olduğu yaptığın işe göre değişir. Hizmet ihracatı kazanç indirimi iki yapıda da uygulanabilir. Kararı mali müşavirinle ver.',
+    long: 'Doktor, avukat, mimar, mühendis tipik örnektir. Hizmet ihracatı kazanç indirimi iki yapıda da uygulanır; hangisinin sana uyduğunu mali müşavirinle belirle.',
   },
   {
     id: 'mukim',
     term: 'Mukim (tam mükellef)',
     short:
-      'İkametgâhı Türkiye\'de olan veya bir takvim yılında 6 aydan fazla Türkiye\'de kalan kişi; dünya çapındaki geliri Türkiye\'de vergilenir.',
+      'İkametgâhı Türkiye\'de olan veya bir takvim yılında Türkiye\'de 6 aydan fazla kalan kişi; dünya çapındaki geliri Türkiye\'de vergilenir.',
   },
   {
     id: 'e-arsiv',
     term: 'e-Arşiv fatura',
     short:
-      'Elektronik fatura türü. e-Fatura sistemine kayıtlı olmayan alıcılara, yurt dışı müşteriler dahil, bu şekilde fatura kesilir.',
+      'e-Fatura sistemine kayıtlı olmayan alıcılara, yurt dışı müşteriler dahil, kesilen elektronik fatura.',
     guide: '/302-11-1-a-fatura-ornegi/',
   },
   {
     id: '302',
     term: '302 istisna kodu',
     short:
-      'KDV Kanunu 11/1-a hizmet ihracatı istisnasının faturadaki kodu. Seçildiğinde KDV %0 uygulanır.',
+      'Hizmet ihracatı KDV istisnasının faturadaki kodu; seçilince faturaya KDV eklenmez.',
     guide: '/302-11-1-a-fatura-ornegi/',
   },
   {
     id: 'kdv',
     term: 'KDV',
     short:
-      'Katma değer vergisi. Hizmet ihracatında istisnadır; faturaya KDV eklenmez.',
+      'Katma değer vergisi; hizmet ihracatında istisnadır, faturaya eklenmez.',
   },
   {
     id: 'dab',
     term: 'DAB (Döviz Alım Belgesi)',
     short:
       'Bankanın, yurt dışından gelen dövizi aldığını gösteren belge; hizmet bedelinin Türkiye\'ye geldiğini kanıtlar.',
+    long: 'Döviz TL\'ye çevrilince banka düzenler; dövizi hesapta tutarsan havale dekontu aynı işi görür. KDV iadesi ve kazanç indiriminin transfer şartı için sakla.',
     guide: '/yurtdisindan-odeme-alma/',
   },
   {
     id: 'stopaj',
     term: 'Stopaj',
     short:
-      'Ödemeyi yapan tarafın vergiyi kesip senin adına devlete ödemesi. Tevkifat da denir.',
+      'Ödemeyi yapanın vergiyi kesip senin adına devlete ödemesi (tevkifat).',
   },
   {
     id: 'damga-vergisi',
     term: 'Damga vergisi',
     short:
-      'Verdiğin her beyanname için ödenen sabit tutarlı vergi; şahıs şirketinin sabit giderlerinden biri.',
+      'Verdiğin her beyanname için ödenen sabit tutarlı vergi.',
+    long: '2026\'da KDV beyannamesi başına 791 ₺, yıllık gelir vergisi beyannamesi için 1.189,50 ₺.',
   },
   {
     id: 'munhasiran',
     term: 'Münhasıran yurt dışı',
     short:
-      'Hizmetten "yalnızca yurt dışında faydalanılması" şartı. Uygulama mağazası gelirlerinde tartışmalı noktadır.',
+      'Hizmetten "yalnızca yurt dışında faydalanılması" şartı; uygulama mağazası gelirlerinde tartışmalıdır.',
     guide: '/app-store-play-store-vergi/',
   },
   {
     id: 'contractor',
     term: 'Contractor (sözleşmeli)',
     short:
-      'Yabancı şirkete çalışan olarak değil, hizmet sağlayıcı olarak bağlanman. Maaş bordron olmaz; her ay fatura kesersin.',
+      'Yabancı şirkete çalışan değil hizmet sağlayıcı olarak bağlanman; bordro yerine fatura kesersin.',
     guide: '/yurtdisina-remote-calismak/',
   },
   {
     id: 'eor',
     term: 'EOR (Employer of Record)',
     short:
-      'Seni kendi yerel şirketinden bordrolu çalışan olarak işe alan aracı. Türkiye\'de bordrolu olursan gelirin ücret sayılır, hizmet ihracatı indirimi uygulanmaz.',
+      'Seni bordrolu çalışan olarak işe alan aracı; Türkiye\'de bordrolu olursan gelirin ücret sayılır ve hizmet ihracatı indirimi uygulanmaz.',
     guide: '/yurtdisina-remote-calismak/',
   },
   {

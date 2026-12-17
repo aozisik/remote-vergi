@@ -11,6 +11,9 @@
 //   https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2FBeyannameVermeveOdemeSureleri.pdf
 // - 7566 sayılı Kanun (RG 19.12.2025): 4. dönem geçici vergi 2025'ten itibaren geri geldi.
 // - 5510 md. 88: 4/b primleri izleyen ayda Kurumca belirlenen günün sonuna kadar ödenir.
+// - 49 Sıra No'lu SMMM ve YMM Kanunu Genel Tebliği md. 5 (RG 30.12.2025): YMM tasdik raporu
+//   beyannameyle ya da beyanname süresinin bitimini izleyen iki ay içinde verilir.
+// - Diyanet 2027 takvimi: Ramazan Bayramı 9-11 Mart, Kurban Bayramı 16-19 Mayıs 2027.
 
 export const OFFICIAL_THROUGH = '2026-12-31';
 const RANGE_START = '2026-11-01';
@@ -191,7 +194,7 @@ const build = (): Deadline[] => {
         audience: 'ymm',
         title: 'YMM tasdik raporunun teslimi',
         period: `${y - 1} kazancı`,
-        body: 'Yıllık indirim tutarın eşiği geçtiyse, beyanname süresinin bitiminden itibaren 2 ay içinde. Kaçırırsan indirim düşer ve ceza kesilir.',
+        body: 'Yıllık indirim tutarın eşiği geçtiyse rapor beyannameyle birlikte ya da beyanname süresinin bitiminden sonraki 2 ay içinde verilir. Kaçırırsan önce ek süre tanınır; o da geçerse indirim düşer ve özel usulsüzlük cezası kesilir.',
         guide: { href: '/ymm-tasdik-ucreti/', label: 'YMM ücretleri' },
       })
     );
