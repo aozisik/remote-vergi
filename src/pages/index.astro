@@ -97,7 +97,7 @@ const dateModified = '2026-05-07';
           '@type': 'HowToStep',
           position: 5,
           name: 'Eşik aşılırsa YMM tasdik raporu hazırlat',
-          text: 'Yıllık indirim tutarı 500.000 TL’yi veya toplam istisna ve indirimler 1.000.000 TL’yi aşıyorsa, beyannameden itibaren 2 ay içinde Yeminli Mali Müşavir tasdik raporunu vergi dairesine ibraz et.',
+          text: 'Yıllık indirim tutarı 2026 kazançları için 560.000 TL’yi veya toplam istisna ve indirimler 1.120.000 TL’yi aşıyorsa, beyannameden itibaren 2 ay içinde Yeminli Mali Müşavir tasdik raporunu vergi dairesine ibraz et.',
           url: 'https://remotevergi.com/hizmet-ihracati-istisnasi/',
         },
       ],
@@ -136,7 +136,7 @@ const dateModified = '2026-05-07';
           acceptedAnswer: {
             '@type': 'Answer',
             text:
-              "Yıllık hizmet ihracatı indirim tutarı 500.000 TL'yi veya toplam istisna ve indirimler 1.000.000 TL'yi aştığında YMM tasdik raporu zorunludur.",
+              "Yıllık hizmet ihracatı indirim tutarı 2026 kazançları için 560.000 TL'yi veya toplam istisna ve indirimler 1.120.000 TL'yi aştığında YMM tasdik raporu zorunludur (2025 kazançları için 500.000 TL ve 1.000.000 TL).",
           },
         },
       ],
@@ -363,7 +363,7 @@ const dateModified = '2026-05-07';
         <p class="rate-note">İndirim dışında kalan kazanç, örneğin yurt içi gelir, bu tarifeyle vergilenir.</p>
       </li>
       <li class="rate">
-        <p class="rate-label">Mali müşavir, TÜRMOB asgari</p>
+        <p class="rate-label">Mali müşavir, TÜRMOB asgari (İstanbul)</p>
         <p class="rate-value"><Fact name="smmmAsgariAylik" /><span class="rate-unit">/ay</span></p>
         <p class="rate-note">Piyasada yurt dışına çalışanlar için genelde biraz üstü.</p>
       </li>
@@ -436,11 +436,11 @@ const dateModified = '2026-05-07';
       </p>
       <ul>
         <li>
-          Yıllık hizmet ihracatı indirim tutarı <strong>500.000 ₺</strong>'yi
+          Yıllık hizmet ihracatı indirim tutarı 2026 kazançları için <strong><Fact name="ymmIndirimEsigi" /></strong>'yi
           aşıyorsa zorunlu.
         </li>
         <li>
-          Toplam istisna ve indirimler <strong>1.000.000 ₺</strong>'yi aşıyorsa
+          Toplam istisna ve indirimler <strong><Fact name="ymmToplamEsik" /></strong>'yi aşıyorsa
           zorunlu.
         </li>
         <li>Beyanname verme süresinden itibaren 2 ay içinde ibraz edilmelidir.</li>
@@ -503,7 +503,7 @@ const dateModified = '2026-05-07';
         <li>YMM tasdik raporu zorunluluk eşiği: <Fact name="ymmIndirimEsigi" /></li>
         <li>Genç girişimci kazanç istisnası: <Fact name="gencGirisimciIstisnasi" /></li>
         <li>Bağ-Kur primi (asgari, aylık): ~<Fact name="bagkurAsgariAylik" /></li>
-        <li>SMMM aylık asgari (TÜRMOB): <Fact name="smmmAsgariAylik" /></li>
+        <li>SMMM aylık asgari (TÜRMOB, İstanbul, serbest meslek defteri): <Fact name="smmmAsgariAylik" /></li>
         <li>Gelir vergisi dilim aralığı: <Fact name="gelirVergisiEnDusukDilim" /> ile <Fact name="gelirVergisiEnYuksekDilim" /></li>
       </ul>
 

@@ -1,206 +1,152 @@
 ---
 title: "Şahıs Şirketi Açma ve Aylık Giderleri 2026: Gerçek Maliyet"
 description: "Şahıs şirketi açma maliyeti, kurma maliyeti ve şahıs şirketi giderleri 2026: noter, oda, mali müşavir, Bağ-Kur, damga vergisi, YMM tasdik. Yurtdışına remote çalışan yazılımcılar için kalem kalem hesap."
-dateModified: "2026-05-07"
+dateModified: "2026-12-17"
 topic: sirket
 navTitle: "Şahıs şirketi maliyeti"
 blurb: "Bağ-Kur, mali müşavir, damga vergisi: kalem kalem"
 order: 3
 personas: [yazilimci, mobil, oyun, hizmet]
+sources:
+  - label: "2026 SM, SMMM ve YMM Asgari Ücret Tarifesi (RG 17.12.2025)"
+    url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251217-2-1.pdf"
+  - label: "2026 Bağ-Kur primi ve 5 puan indirimi (Alomaliye)"
+    url: "https://www.alomaliye.com/2026/08/18/4-b-bag-kur-5-puan-prim-indirimi-2026/"
+  - label: "49 Sıra No'lu SMMM ve YMM Kanunu Genel Tebliği (YMM tasdik eşikleri)"
+    url: "https://www.resmigazete.gov.tr/eskiler/2025/12/20251230-8.htm"
+  - label: "Damga Vergisi Genel Tebliği Seri No 71: 2026 tutarları"
+    url: "https://www.alomaliye.com/2025/12/31/damga-vergisi-kanunu-genel-tebligi-seri-no-71-2026-yili-1-sayili-tabloda-yer-alan-maktu-vergiler/"
+  - label: "VUK 588 Sıra No'lu Tebliğ: 2026 defter hadleri ve cezalar"
+    url: "https://www.alomaliye.com/2025/12/31/vergi-usul-kanunu-genel-tebligi-sira-no-588-vuk-588/"
 faq:
   - question: "Şahıs şirketi açma maliyeti 2026'da ne kadar?"
-    answer: "2026 yılı itibarıyla şahıs şirketi tek seferlik açma maliyeti yaklaşık 5.500–10.000 ₺ aralığındadır. Bu tutara noter (imza beyannamesi ve defter onayı, ~1.000–2.000 ₺), Esnaf veya Ticaret Odası kayıt ücreti (~1.500–3.000 ₺) ve mali müşavirin kuruluş ücreti (~3.000–5.000 ₺) dahildir. MERSİS başvurusu ve vergi dairesi işe başlama bildirimi ücretsizdir."
+    answer: "Tek seferlik yaklaşık 5.500–10.000 ₺: noter, oda kaydı ve mali müşavirin kuruluş ücreti. Vergi dairesi ve MERSİS ücretsizdir."
   - question: "Şahıs şirketi aylık giderleri nelerdir?"
-    answer: "2026'da aylık sabit giderlerin başında 4-B Bağ-Kur primi (asgari ~11.808 ₺), mali müşavir aylık ücreti (TÜRMOB asgari ~4.492 ₺, piyasada 4.500–6.500 ₺) ve damga vergisi (~1.150 ₺/ay, yıllık 13.836 ₺) gelir. Toplam aylık sabit yük yaklaşık 17.500–19.500 ₺'dir. Yıllığa vurulduğunda 200.000–250.000 ₺ baz gider çıkar; YMM tasdik raporu eşiği aşılırsa ek 25.000–60.000 ₺ tahakkuk eder."
-  - question: "Mali müşavir ücreti zorunlu bir gider mi?"
-    answer: "Pratik olarak evet. e-Fatura, e-Defter, KDV beyannamesi, geçici vergi, gelir vergisi beyannamesi ve hizmet ihracatı istisnası uygulamaları için bir SMMM çalışması gerekir. TÜRMOB 2026 asgari aylık tarifesi serbest meslek erbabı için 4.492 ₺'den başlar, yurt dışına çalışan yazılımcılar için döviz kayıtları ve istisna takibi nedeniyle piyasada 4.500–6.500 ₺/ay civarındadır."
+    answer: "Bağ-Kur, mali müşavir ve damga vergisi: toplam aylık yaklaşık 16.000–19.500 ₺. Yıllık 200.000–250.000 ₺ eder; YMM raporu gerekirse 40.000–60.000 ₺ eklenir."
   - question: "YMM tasdik raporu hangi durumda gerekir?"
-    answer: "1 Ocak 2026 itibarıyla yürürlüğe giren mevzuatla, %100 hizmet ihracatı kazanç istisnasından yararlanabilmek için belirli ciro eşiğini aşan mükellefler için YMM tasdik raporu zorunlu hale gelmiştir. Tasdik raporu ücreti, kazanç ve ciroya bağlı olarak yıllık 25.000–60.000 ₺ aralığında değişir ve aylık mali müşavir ücretinden ayrı bir kalemdir."
-  - question: "Yıllık toplam yük yaklaşık ne kadar?"
-    answer: "YMM tasdiki hariç, 2026 baz yıllık yük yaklaşık 200.000–250.000 ₺'dir: Bağ-Kur (~141.700 ₺) + mali müşavir (~54.000 ₺) + damga vergisi (~13.836 ₺) + oda aidatı (~1.500 ₺) + yıllık beyanname tahakkuku (~5.000–10.000 ₺). YMM tasdik eşiği aşılırsa toplam 230.000–310.000 ₺'ye çıkabilir."
+    answer: "Beyannamede düşülen kazanç indirimi eşiği aşarsa: 2026 kazançları için 560.000 ₺ (2025 için 500.000 ₺). Eşik ciroya değil indirim tutarına bakar."
 ---
 
 import CalculatorCTA from '../../components/CalculatorCTA.astro';
 
 # Şahıs Şirketi Açma ve Aylık Giderleri 2026
 
-Yurt dışına remote çalışan bir yazılımcı, tasarımcı veya içerik üreticisi olarak şahıs şirketi açmak istiyorsanız, ilk soru genellikle aynıdır: **"Bu yapı bana ne kadara mal olur?"** Bu rehber, 2026 mevzuatına göre tek seferlik kuruluş maliyetlerini, aylık sabit giderleri ve yıllık ek kalemleri kalem kalem ortaya koyar.
-
-**Hızlı özet:**
-
 - **Tek seferlik kuruluş:** ~5.500–10.000 ₺
-- **Aylık sabit gider:** ~17.500–19.500 ₺ (Bağ-Kur + mali müşavir + damga vergisi)
-- **Yıllık baz toplam:** ~200.000–250.000 ₺ (YMM tasdiki hariç)
-- **YMM tasdik (eşik aşılırsa):** +25.000–60.000 ₺/yıl
+- **Aylık sabit gider:** ~16.000–19.500 ₺ (Bağ-Kur, mali müşavir, damga vergisi)
+- **Yıllık toplam:** ~200.000–250.000 ₺
+- **YMM tasdiki (gerekirse):** +40.000–60.000 ₺/yıl
 
-Aylık €5.000–€15.000 döviz geliri olan bir remote çalışan için bu yapı genellikle değerlidir; %100 hizmet ihracatı istisnası ile birleştirildiğinde efektif gelir vergisi yükü 0'a yaklaşır. Karar verirken kuruluş maliyetinden çok, **yıllık taşıma maliyeti** belirleyicidir.
+%100 hizmet ihracatı kazanç indirimiyle gelir vergisi sıfıra yaklaşır. Asıl maliyet bu sabit giderlerdir.
 
-## Tek seferlik kuruluş maliyetleri
+## Tek seferlik kuruluş
 
-Şahıs şirketi açarken bir kez ödediğiniz kalemler:
+| Kalem | Tutar (2026) |
+| --- | --- |
+| Mali müşavir kuruluş ücreti | 3.000–5.000 ₺ |
+| Noter (imza beyannamesi, defter onayı) | 1.000–2.000 ₺ |
+| Oda kaydı | 1.500–3.000 ₺ |
+| Vergi dairesi, MERSİS, GİB e-Arşiv portalı | Ücretsiz |
+| **Toplam** | **5.500–10.000 ₺** |
 
-| Kalem | Tutar (2026) | Açıklama |
-| --- | --- | --- |
-| Mali müşavir kuruluş ücreti | 3.000–5.000 ₺ | NACE seçimi, MERSİS, vergi dairesi başvurusu |
-| Noter ücretleri | 1.000–2.000 ₺ | İmza beyannamesi + defter onayı |
-| Esnaf/Ticaret Odası kayıt | 1.500–3.000 ₺ | İlk kayıt; sonraki yıllar aidat olarak gider |
-| MERSİS / vergi dairesi | Ücretsiz | Devlet harcı yok |
-| e-Fatura / e-Arşiv başvurusu | Ücretsiz | GİB Portal seçilirse |
-| **Toplam tek seferlik** | **5.500–10.000 ₺** | |
-
-Mali müşavirinizin paketine göre noter ve oda işlemlerinin bir kısmı kuruluş ücretine dahil olabilir; her bir kalemi ayrı yazılı olarak teyit ettirin. Adım adım süreç için: [Şahıs Şirketi Nasıl Kurulur](/sahis-sirketi-nasil-kurulur/).
+Adım adım süreç: [Şahıs şirketi nasıl kurulur](/sahis-sirketi-nasil-kurulur/).
 
 ## Aylık sabit giderler
 
-Şahıs şirketi açıldığı andan itibaren her ay otomatik tahakkuk eden kalemler:
+### Bağ-Kur primi
 
-### Bağ-Kur (4-B SGK) primi
+- 2026 asgari: **<Fact name="bagkurAsgariAylik" />/ay**
+- Zamanında öder ve borcunuz yoksa 5 puan indirimle: **<Fact name="bagkurIndirimliAylik" />/ay**
+- Primi izleyen ayın sonuna kadar SGK'ya ödersiniz. Geç ödenen ayın indirimi geri gelmez.
+- Matrahı kendiniz seçersiniz; yüksek matrah emekli aylığını artırır ama primi de.
 
-- 2026 asgari aylık prim: **~<Fact name="bagkurAsgariAylik" />**
-- Vergi dairesi işe başlama bildirimi sonrası SGK tarafından otomatik açılır
-- Daha yüksek matrah üzerinden ödeyerek emeklilik basamağınızı yukarı çekebilirsiniz
-- 1 Ocak 2026 sonrasında işe başlayanlar için genç girişimci prim desteği **kaldırılmıştır**
+Genç girişimci Bağ-Kur desteği 2026'da kalktı.
 
-Bağ-Kur primi gider yazılabilir; ancak %100 hizmet ihracatı istisnası kullanıyorsanız zaten istisna matrahından düşeceğinden efektif fayda sınırlıdır.
+### Mali müşavir
 
-### Mali müşavir aylık ücreti
+- 2026 tarife asgarisi (İstanbul, KDV dahil): işletme defteri **<Fact name="smmmAsgariIsletme" />**, serbest meslek **<Fact name="smmmAsgariAylik" />**
+- Piyasa: genelde **4.500–6.500 ₺/ay**. Hizmet ihracatı ve döviz takibi olan dosyalar üst banda yakındır.
 
-- TÜRMOB 2026 asgari tarifesi: **~4.492 ₺/ay** (serbest meslek erbabı, defter tutma)
-- Piyasa aralığı: **4.500–6.500 ₺/ay**
-- Yurt dışı çalışan yazılımcılar için döviz kayıtları, hizmet ihracatı istisnası takibi ve YMM koordinasyonu nedeniyle üst banda yakındır
-
-Aylık ücrete genellikle KDV beyannamesi, muhtasar, geçici vergi tahakkuku, e-Defter berat işlemleri ve aylık tahakkuk hizmeti dahildir. Yıllık beyanname ve YMM koordinasyonu çoğu mali müşavirde **ayrı kalem** olarak fiyatlandırılır.
+Yıllık hasılatınız 2026'da 1.200.000 ₺'yi %20'den fazla aşarsa izleyen yıl bilanço esasına geçersiniz ve ücret artar.
 
 ### Damga vergisi
 
-- KDV ve muhtasar beyannameleri için aylık damga vergisi: **~1.150 ₺/ay**
-- Yıllık toplam: **~13.836 ₺**
-- Beyanname türüne göre tutar değişebilir; 2026 oranları için mali müşavirinizden güncel tabloyu isteyin
-
-Damga vergisi sabittir; ciro veya kazançtan bağımsız olarak her beyanname için tahakkuk eder.
+Her beyanname için sabit tutar ödenir: 2026'da KDV beyannamesi başına 791 ₺, yıllık beyanname 1.189,50 ₺. Yıllık toplam yaklaşık **<Fact name="damgaVergisiYillik" />** (aylık ~1.150 ₺).
 
 ### Aylık özet
 
 | Kalem | Aylık (₺) | Yıllık (₺) |
 | --- | --- | --- |
-| Bağ-Kur (asgari) | ~11.808 | ~141.696 |
+| Bağ-Kur (indirimsiz) | ~11.808 | ~141.696 |
 | Mali müşavir | 4.500–6.500 | 54.000–78.000 |
 | Damga vergisi | ~1.150 | ~13.836 |
-| **Aylık toplam** | **~17.458–19.458** | **~209.500–233.500** |
+| **Toplam** | **~17.458–19.458** | **~209.500–233.500** |
+
+Bağ-Kur'u zamanında öderseniz yılda ~19.800 ₺ daha az ödersiniz.
 
 ## Yıllık ek kalemler
 
-Aylık sabit giderlerin yanında yılda 1–2 kez tahakkuk eden kalemler:
+- **Yıllık beyanname ücreti:** 5.000–10.000 ₺
+- **Oda aidatı:** ~1.000–2.000 ₺
+- **YMM tasdik raporu (gerekirse):** 40.000–60.000 ₺
 
-### Yıllık beyanname tahakkuku
+### YMM tasdiki ne zaman gerekir?
 
-- Mart ayında verilen yıllık gelir vergisi beyannamesi için mali müşavirinizin ek ücreti: **5.000–10.000 ₺**
-- Hizmet ihracatı istisnası uygulanan dosyalarda istisna kazanç hesabının ayrı tutulması ve eklerin hazırlanması nedeniyle üst banda yakındır
+Eşik ciroya değil, beyannamede düşülen **indirim tutarına** bakar:
 
-### Esnaf veya Ticaret Odası yıllık aidatı
+- 2026 kazançları: <Fact name="ymmIndirimEsigi" /> (birden fazla indirimin toplamında <Fact name="ymmToplamEsik" />)
+- 2025 kazançları: 500.000 ₺
 
-- 2026 yılı aralığı: **~1.000–2.000 ₺**
-- Oda ve faaliyet kategorisine göre değişir; yazılım hizmetleri için Esnaf ve Sanatkârlar Odası genellikle alt banda yakındır
+Rapor süresinde verilmezse indirim kaybedilebilir ve en az <Fact name="ymmCezaAsgari" /> ceza kesilir. Ayrıntı: [YMM tasdiki](/hizmet-ihracati-istisnasi/).
 
-### YMM tasdik raporu (eşik aşılırsa)
+## Gerçekçi senaryo
 
-1 Ocak 2026 itibarıyla yürürlüğe giren mevzuatla, **%100 hizmet ihracatı kazanç istisnasından** yararlanan ve belirli ciro eşiğini aşan mükellefler için **YMM tasdik raporu zorunlu** hale getirilmiştir.
-
-- Yıllık ücret aralığı: **25.000–60.000 ₺**
-- Eşik altındaki mükellefler için tasdik zorunlu değildir; ancak GİB incelemesinde delil değeri yüksektir
-- Tasdik ücreti ciro, kazanç tutarı ve YMM'nin ofis büyüklüğüne göre değişir
-
-YMM tasdik raporu, aylık mali müşavir ücretinden **ayrı bir kalemdir** ve genellikle yıllık beyanname dönemine yakın tahakkuk eder. Detaylar: [Hizmet İhracatı İstisnası ve YMM Tasdiki](/hizmet-ihracati-istisnasi/).
-
-## Yıllık toplam: gerçekçi senaryo
-
-Aylık €10.000 (yaklaşık 530.000 ₺) döviz geliri olan, %100 hizmet ihracatı istisnasını kullanan ve YMM tasdiki gereken bir yazılımcı için 2026 baz yıllık yük:
+Aylık €10.000 (~530.000 ₺) geliri olan, kazanç indirimi kullanan ve YMM raporu gereken bir yazılımcı:
 
 | Kalem | Yıllık (₺) |
 | --- | --- |
-| Bağ-Kur primi | ~141.700 |
+| Bağ-Kur (indirimsiz) | ~141.700 |
 | Mali müşavir (5.500 ₺ × 12) | ~66.000 |
 | Damga vergisi | ~13.836 |
-| Yıllık beyanname tahakkuku | ~7.500 |
+| Yıllık beyanname | ~7.500 |
 | Oda aidatı | ~1.500 |
-| **Baz toplam** | **~230.500** |
 | YMM tasdik raporu | ~40.000 |
-| **YMM dahil toplam** | **~270.500** |
+| **Toplam** | **~270.500** |
 
-Bu hesap, gelir vergisinin %0'a yakın olduğu (hizmet ihracatı istisnası uygulanan) bir senaryoyu varsayar. KDV iadesi, banka komisyonları ve e-Fatura entegratör ücretleri (250–500 ₺/ay) eklendiğinde toplam **300.000 ₺** civarına çıkabilir.
+Banka komisyonları ve entegratör ücretiyle 300.000 ₺'ye yaklaşabilir.
 
 <CalculatorCTA title="Sizin senaryonuzda gerçek yük ne?" description="Aylık geliriniz, kur ve mali müşavir ücretinizi girin; Bağ-Kur, damga vergisi ve YMM dahil net kazancınızı saniyeler içinde görün." />
 
-## Şahıs şirketi vs limited şirketi: maliyet karşılaştırması
+## Limited şirket daha mı pahalı?
 
-| Kalem | Şahıs şirketi | Limited şirket |
-| --- | --- | --- |
-| Asgari sermaye | Yok | 50.000 ₺ |
-| Kuruluş maliyeti | 5.500–10.000 ₺ | 8.000–15.000 ₺ |
-| Aylık mali müşavir | 4.500–6.500 ₺ | 7.500–12.000 ₺ |
-| Bağ-Kur (4-B) | ~11.808 ₺/ay | ~11.808 ₺/ay (ortak) |
-| Vergi yapısı | Gelir vergisi (%15–%40) | Kurumlar vergisi (%25) + kâr dağıtımında stopaj |
-| %100 hizmet ihracatı istisnası | Evet | Evet (kurumlar vergisi tarafında) |
-| Yıllık baz yük | ~200.000–250.000 ₺ | ~280.000–350.000 ₺ |
+Evet. Limited şirkette 50.000 ₺ asgari sermaye, aylık ~7.500–12.000 ₺ mali müşavir ve yıllık ~280.000–350.000 ₺ sabit yük vardır. Tek başına çalışan için şahıs şirketi genelde daha ucuzdur.
 
-Aylık €5.000–€15.000 bandında çalışan tek kişilik bir remote yazılımcı için **şahıs şirketi yapısı** çoğu durumda daha düşük taşıma maliyetlidir. Ortak alma, yatırım çekme veya yurt dışı bir grup şirketine bağlanma planınız varsa limited yapı ileride değerlendirilebilir.
+## Maliyeti düşürmek
 
-## Maliyet azaltmanın yolları
+- **GİB'in ücretsiz e-Arşiv portalını** kullanın; entegratöre aylık 200–500 ₺ vermeyin.
+- **Ev adresinizi** işyeri gösterin.
+- **Bağ-Kur'u zamanında** ödeyip 5 puan indirimi alın.
+- **YMM için** yalnızca yıllık tasdik raporu fiyatı alın.
 
-Yıllık yükü düşürmek için somut başlıklar:
+## Giderler vergiden düşer mi?
 
-1. **Mali müşavir seçimi:** Yurt dışı çalışan yazılımcı portföyü olan bir SMMM ile çalışmak ücreti yukarı çekse de YMM koordinasyonu ve istisna takibinde zaman kazandırır
-2. **e-Fatura entegratörü:** GİB Portal ücretsizdir; aylık 200–500 ₺ tasarruf
-3. **Sanal ofis yerine ev adresi:** Şahıs şirketi için ayrı işyeri zorunluluğu yoktur, adres beyanı yeterlidir
-4. **Bağ-Kur asgari matrah:** Emeklilik basamağınız öncelik değilse asgari matrahta kalın
-5. **YMM seçimi:** Eşik aşılıyorsa, sadece yıllık tasdik raporu için tek seferlik fiyatlandırma alın; yıllık abonelik gerekmez
-
-## Maliyet kalemlerini gider olarak yazabilir miyim?
-
-Evet. Şahıs şirketi giderlerinin büyük kısmı **kazançtan indirilebilir gider** olarak kayıtlara alınır:
-
-- Mali müşavir ücreti
-- Bağ-Kur primi
-- Damga vergisi
-- Oda aidatı
-- e-Fatura entegratör ücreti
-- İş için kullanılan internet, telefon, elektrik (orantısal)
-- Bilgisayar, lisans, SaaS abonelikleri (yurt içi faturalı)
-
-Ancak %100 hizmet ihracatı istisnasından yararlanıyorsanız, istisna kazancınız zaten matrahtan düşer; gider yazmanın efektif vergi etkisi sınırlıdır. Yine de **kayıt disiplini** açısından tüm gider faturalarını mali müşavirinize iletin.
+Evet: Bağ-Kur, mali müşavir, bilgisayar, yazılım lisansı gibi giderler kazançtan düşülür. Kazanç indirimi kalan kazanca uygulanır.
 
 ## Sıkça sorulan sorular
 
-### Mali müşavir ücretini düşürmek mümkün mü?
-
-Tarife asgari TÜRMOB ile sınırlıdır (4.492 ₺/ay'dan aşağıya inilemez); ancak yıllık beyanname tahakkukunu, e-Defter beratlarını veya KDV iadesi takibini paket dışında ayrı satın alarak aylık ücreti minimumda tutabilirsiniz. İlk yılınızda yıllık paket görüşmek genellikle daha avantajlıdır.
-
 ### Bağ-Kur'u ödemezsem ne olur?
 
-Bağ-Kur prim borcu birikir, gecikme zammı işler ve sosyal güvenlik tescilinden silinmenize neden olabilir. Daha kritik olarak, Bağ-Kur ödemediğiniz dönemler **emeklilik prim gün sayınıza** sayılmaz. Şahıs şirketi açıkken Bağ-Kur ödememe seçeneği yoktur; pasif duruma alınmadığı sürece tahakkuk eder.
+Borç birikir, gecikme zammı işler ve 5 puan indirimini kaybedersiniz. Ödenmeyen aylar emekliliğe sayılmaz; borç 60 günü geçerse sağlık hizmeti kısıtlanabilir.
 
-### YMM tasdik raporu eşiği nedir?
+### Mali müşavir ücreti pazarlık edilir mi?
 
-2026 yılı için %100 hizmet ihracatı istisnasında YMM tasdik zorunluluğu ciro eşiğine bağlıdır. Güncel eşik tutarı için [Hizmet İhracatı İstisnası](/hizmet-ihracati-istisnasi/) sayfasındaki tabloya ve mali müşavirinizin son tebliğ değerlendirmesine bakın; eşik altındaki mükellefler için tasdik zorunlu değildir.
+Tarife asgarisinin altına inilemez; üstü pazarlığa açıktır. Yıllık beyanname gibi kalemleri ayrı fiyatlandırarak aylık ücreti düşük tutabilirsiniz.
 
-### Şahıs şirketi kapatma ücreti var mı?
+### Kimin için mantıklı?
 
-Kapatma süreci tek seferlik 2.000–5.000 ₺ aralığında bir mali müşavir ücreti gerektirir; vergi dairesi ve oda kapatma harçları genellikle ücretsiz veya çok düşüktür. Kapatma yıllık beyanname dönemine denk getirilirse paralel iş yükü daha az olur.
-
-### Aylık 19.000 ₺ yükü kim için anlamlı?
-
-Aylık brüt €5.000 (yaklaşık 265.000 ₺) ve üstü döviz geliri olan remote çalışanlar için şahıs şirketi yapısı genellikle anlamlıdır; çünkü %100 hizmet ihracatı istisnası ile efektif vergi yükü 0'a yaklaşır ve sabit giderler kazancın küçük bir yüzdesinde kalır. Aylık €2.500'un altında düzenli geliriniz varsa, kuruluştan önce mali müşavirinizle senaryoyu birlikte modelleyin.
+Aylık €5.000 ve üzeri döviz gelirinde sabit giderler kazancın küçük bir kısmında kalır. €2.500'un altındaysanız açmadan önce mali müşavirinizle hesap yapın.
 
 ## Sonraki adımlar
 
-- [Şahıs Şirketi Nasıl Kurulur](/sahis-sirketi-nasil-kurulur/): adım adım kuruluş rehberi
-- [Hizmet İhracatı](/hizmet-ihracati/): %100 istisnadan yararlanma şartları
-- [Hizmet İhracatı İstisnası ve YMM Tasdiki](/hizmet-ihracati-istisnasi/): eşikler ve ceza riskleri
-- [Vergi Hesaplayıcı](/): kendi rakamlarınızla net kazancınızı görün
-
-## Kaynaklar
-
-- [Gelir İdaresi Başkanlığı](https://www.gib.gov.tr): resmî mevzuat ve tebliğler
-- [TÜRMOB Asgari Ücret Tarifesi](https://www.turmob.org.tr): mali müşavir asgari ücretleri
-- [SGK 4-B Bağ-Kur](https://www.sgk.gov.tr): prim tutarları ve tahakkuk takvimi
-- [Alomaliye](https://www.alomaliye.com): güncel mevzuat yorumları
+- [Şahıs şirketi nasıl kurulur](/sahis-sirketi-nasil-kurulur/)
+- [Hizmet ihracatı](/hizmet-ihracati/)
+- [Vergi hesaplayıcı](/)

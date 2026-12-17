@@ -68,15 +68,19 @@ export const CONSTANTS_BY_YEAR: Record<TaxYear, YearConstants> = {
     annualStampTax: 13_836.11,
     // Cumhurbaşkanı Kararı 11257, 30.04.2026 RG: %80 → %100
     serviceExportExemption: 1.0,
-    // 49 No'lu Tebliğ ile getirilen YMM tasdik raporu zorunluluk eşiği.
-    ymmThreshold: 500_000,
+    // 49 Sıra No'lu SMMM ve YMM Kanunu GT (RG 30.12.2025) md. 4/4: 2025'te
+    // 500.000 ₺ olan eşik her yıl yeniden değerleme oranının yarısı kadar artar
+    // (2025 YDO %25,49 → 563.725, 10.000 ₺'yi aşmayan kısım atılır → 560.000).
+    // Bakanlık ayrıca ilan etmedi; tebliğdeki yöntemle hesaplanan tutar.
+    ymmThreshold: 560_000,
     defaults: {
       accountingCost: '5000',
       ymmCost: '40000',
       currencyRates: {
-        EUR: '53',
-        USD: '35',
-        GBP: '60',
+        // TCMB gösterge kurları, 17.12.2026 (yuvarlanmış)
+        EUR: '55',
+        USD: '51',
+        GBP: '65',
       },
     },
   },
