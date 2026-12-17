@@ -1,6 +1,6 @@
 ---
 title: "Şahıs Şirketi Gelir Vergisi Hesaplayıcı 2026: Yurt Dışı + Yurt İçi"
-description: "2026 mevzuatına göre şahıs şirketi gelir vergisi hesaplayıcısı. Yurt dışı döviz geliriniz için %100 hizmet ihracatı istisnası, yurt içi TL geliriniz için artan oranlı vergi dilimleri. Bağ-Kur, mali müşavir, damga vergisi ve YMM dahil tüm sabit giderler hesaba katılır."
+description: "2026 mevzuatına göre şahıs şirketi gelir vergisi hesaplayıcısı. Yurt dışı döviz gelirin için %100 hizmet ihracatı istisnası, yurt içi TL gelirin için artan oranlı vergi dilimleri. Bağ-Kur, mali müşavir, damga vergisi ve YMM dahil tüm sabit giderler hesaba katılır."
 dateModified: "2026-12-17"
 topic: sirket
 navTitle: "Şahıs şirketi vergi hesaplama"
@@ -21,7 +21,7 @@ faq:
   - question: "2026 gelir vergisi dilimleri nedir?"
     answer: "Ticari ve serbest meslek kazancında 190.000 ₺'ye kadar %15, 400.000 ₺'ye kadar %20, 1.000.000 ₺'ye kadar %27, 5.300.000 ₺'ye kadar %35, üstü %40."
   - question: "Hizmet ihracatı indirimi gelir vergisini nasıl etkiler?"
-    answer: "Şartları sağlarsanız yurt dışı hizmet kazancının tamamı matrahtan düşer ve gelir vergisi çıkmaz. Geriye yalnızca sabit giderler kalır."
+    answer: "Şartları sağlarsan yurt dışı hizmet kazancının tamamı matrahtan düşer ve gelir vergisi çıkmaz. Geriye yalnızca sabit giderler kalır."
 ---
 
 import Calculator from '../../components/Calculator.astro';
@@ -30,12 +30,12 @@ import { taxBrackets2026 } from '../../data/facts';
 
 # Şahıs Şirketi Gelir Vergisi Hesaplayıcı 2026
 
-Hesaplayıcı yurt dışı ve yurt içi gelirinizi ayrı alır, 2026 kurallarını uygular ve cebinize kalanı gösterir.
+Hesaplayıcı yurt dışı ve yurt içi gelirini ayrı alır, 2026 kurallarını uygular ve cebine kalanı gösterir.
 
 - **Yurt dışı kazanç:** %100 <Terim id="kazanc-indirimi">kazanç indirimi</Terim>. Şartlar sağlanırsa gelir vergisi sıfır.
 - **Yurt içi kazanç:** İndirim yok. Normal vergi dilimleri uygulanır.
 
-Sabit giderler iki gelire orantılı dağıtılır. Olmayan geliri 0 bırakın.
+Sabit giderler iki gelire orantılı dağıtılır. Olmayan geliri 0 bırak.
 
 <Calculator mixed={true} />
 
@@ -77,7 +77,7 @@ Kazanç indirimiyle aynı kişi **0 ₺** gelir vergisi öder.
 
 - Hizmet kanunda sayılanlardan: yazılım, tasarım, mühendislik gibi. Çeviri, danışmanlık ve koçluk sayılmaz.
 - Fatura yurt dışındaki müşteriye kesilir ve müşteri hizmetten yalnızca yurt dışında yararlanır.
-- Kazancın tamamı beyanname son tarihine kadar Türkiye'deki hesabınıza gelir. TL ya da döviz fark etmez; Wise veya Payoneer bakiyesi sayılmaz.
+- Kazancın tamamı beyanname son tarihine kadar Türkiye'deki hesabına gelir. TL ya da döviz fark etmez; Wise veya Payoneer bakiyesi sayılmaz.
 - İndirim tutarı <Fact name="ymmIndirimEsigi" />'yi aşarsa (2026 kazançları) <Terim id="ymm">YMM tasdik raporu</Terim> gerekir.
 
 Ayrıntı: [Hizmet ihracatı](/hizmet-ihracati/) ve [YMM tasdiki](/hizmet-ihracati-istisnasi/).
@@ -91,7 +91,7 @@ Ayrıntı: [Hizmet ihracatı](/hizmet-ihracati/) ve [YMM tasdiki](/hizmet-ihraca
 | Damga vergisi | yıllık ~<Fact name="damgaVergisiYillik" /> |
 | YMM tasdik (yalnızca eşik aşılırsa) | 40.000 ₺/yıl |
 
-Hepsini değiştirebilirsiniz. Bağ-Kur'u zamanında ödüyorsanız 5 puan indirimli tutarı (<Fact name="bagkurIndirimliAylik" />) girin. Oda aidatı ve yıllık beyanname ücretini mali müşavir ücretine ekleyin.
+Hepsini değiştirebilirsin. Bağ-Kur'u zamanında ödüyorsan 5 puan indirimli tutarı (<Fact name="bagkurIndirimliAylik" />) gir. Oda aidatı ve yıllık beyanname ücretini mali müşavir ücretine ekle.
 
 Kalem kalem: [Şahıs şirketi maliyeti](/sahis-sirketi-maliyet/).
 
@@ -116,21 +116,21 @@ Kalem kalem: [Şahıs şirketi maliyeti](/sahis-sirketi-maliyet/).
 
 ## Dikkat
 
-- Yıllık ortalama gelirinizi girin; kur sabit kabul edilir.
-- Kendi mali müşavir ücretinizi girin.
+- Yıllık ortalama gelirini gir; kur sabit kabul edilir.
+- Kendi mali müşavir ücretini gir.
 - KDV iadesi modele dahil değildir.
 
-<CalculatorCTA title="Kendi rakamlarınızla yeniden hesaplayın" description="Aylık döviz gelirinizi, mali müşavir ücretinizi ve YMM kalemini girin; net kazancınızı saniyeler içinde görün." />
+<CalculatorCTA title="Kendi rakamlarınla yeniden hesapla" description="Aylık döviz gelirini, mali müşavir ücretini ve YMM kalemini gir; net kazancını gör." />
 
 ## Sıkça sorulan sorular
 
 ### Geçici vergi ne zaman?
 
-Yılda dört kez: 17 Mayıs, 17 Ağustos, 17 Kasım ve 17 Şubat. Kazancı o tarihe kadar Türkiye'ye getirdiyseniz indirim geçici vergide de uygulanır; beyanname yine verilir.
+Yılda dört kez: 17 Mayıs, 17 Ağustos, 17 Kasım ve 17 Şubat. Kazancı o tarihe kadar Türkiye'ye getirdiysen indirim geçici vergide de uygulanır; beyanname yine verilir.
 
 ### KDV beyannamesi verecek miyim?
 
-Evet, her ay. Hizmet ihracatını 302 koduyla istisna olarak gösterirsiniz; faturaya KDV eklenmez.
+Evet, her ay. Hizmet ihracatını 302 koduyla istisna olarak gösterirsin; faturaya KDV eklenmez.
 
 ### Kurumlar vergisi de hesaplanıyor mu?
 

@@ -40,7 +40,7 @@ import MobileAppCalculator from '../../components/MobileAppCalculator.astro';
 Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 
 1. **Özel banka hesabı:** banka her ödemeden <Fact name="uygulamaOzelHesapStopaji" /> keser. Şirket, fatura, defter, KDV yok. Yıllık kazanç sınırı <Fact name="uygulamaOzelHesapLimiti" />.
-2. **Şahıs şirketi:** mağazaya aylık fatura kesersiniz, hizmet ihracatı indirimiyle gelir vergisi %0 olur. Avantajı büyük, ama Türkiye kullanıcısı varsa inceleme riski var.
+2. **Şahıs şirketi:** mağazaya aylık fatura kesersin, hizmet ihracatı indirimiyle gelir vergisi %0 olur. Avantajı büyük, ama Türkiye kullanıcısı varsa inceleme riski var.
 
 <CalculatorCTA />
 
@@ -48,21 +48,21 @@ Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 
 ### Nasıl işler
 
-1. Vergi dairesinden bir defaya mahsus **istisna belgesi** alırsınız.
-2. Bir bankada **özel hesap** açarsınız (şubeye "20/B istisna hesabı" diye sorun).
-3. IBAN'ı **1 ay içinde** vergi dairesine bildirirsiniz.
-4. App Store Connect, Play Console ve reklam ağlarında ödeme hesabını bu IBAN yaparsınız. Banka <Terim id="stopaj">stopajı</Terim> keser. Sınır içinde bu son vergidir.
+1. Vergi dairesinden bir defaya mahsus **istisna belgesi** alırsın.
+2. Bir bankada **özel hesap** açarsın (şubeye "20/B istisna hesabı" diye sor).
+3. IBAN'ı **1 ay içinde** vergi dairesine bildirirsin.
+4. App Store Connect, Play Console ve reklam ağlarında ödeme hesabını bu IBAN yaparsın. Banka <Terim id="stopaj">stopajı</Terim> keser. Sınır içinde bu son vergidir.
 
 ### Neler kapsamda
 
-Ücretli uygulama, uygulama içi satın alma, abonelik, reklam (AdMob, Unity Ads vb.) ve sponsorluk gelirleri. Yalnızca mobil cihazlar için yazılıp **platform üzerinden** satılan uygulamalar girer. Bir şirkete doğrudan sattığınız yazılım, masaüstü ve SaaS gelirleri girmez; onlar için şahıs şirketi gerekir.
+Ücretli uygulama, uygulama içi satın alma, abonelik, reklam (AdMob, Unity Ads vb.) ve sponsorluk gelirleri. Yalnızca mobil cihazlar için yazılıp **platform üzerinden** satılan uygulamalar girer. Bir şirkete doğrudan sattığın yazılım, masaüstü ve SaaS gelirleri girmez; onlar için şahıs şirketi gerekir.
 
 ### Dikkat edilecekler
 
 - **Gelirin tamamı bu hesaba gelmeli.** Bir kısmı Wise veya Payoneer'e giderse o yıl istisna kaybedilir.
-- **Sınırı aşarsanız** o yılın kazancı normal tarifeyle beyan edilir, bankanın kestiği vergi mahsup edilir. Sonraki yıllarda devam edebilirsiniz.
-- **Gider düşemezsiniz.** Oran sabit %15'tir.
-- **<Terim id="bagkur">Bağ-Kur</Terim>:** uygulamada SGK genellikle kayıt açıyor. 2026 asgari prim <Fact name="bagkurAsgariAylik" />/ay, borcunuz yoksa 5 puan indirimle <Fact name="bagkurIndirimliAylik" />.
+- **Sınırı aşarsan** o yılın kazancı normal tarifeyle beyan edilir, bankanın kestiği vergi mahsup edilir. Sonraki yıllarda devam edebilirsin.
+- **Gider düşemezsin.** Oran sabit %15'tir.
+- **<Terim id="bagkur">Bağ-Kur</Terim>:** uygulamada SGK genellikle kayıt açıyor. 2026 asgari prim <Fact name="bagkurAsgariAylik" />/ay, borcun yoksa 5 puan indirimle <Fact name="bagkurIndirimliAylik" />.
 
 <MobileAppCalculator />
 
@@ -72,30 +72,30 @@ Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 
 ### Nasıl işler
 
-1. Şahıs şirketi kurarsınız ([nasıl kurulur](/sahis-sirketi-nasil-kurulur/)).
-2. Her ay mağazanın finansal raporuna göre, ödemeyi yapan şirkete <Terim id="302">302 kodlu</Terim>, %0 KDV'li e-Arşiv faturası kesersiniz.
-3. Beyannamede hizmet ihracatı kazancını indirim olarak gösterirsiniz. Matrah sıfıra iner.
-4. Kazancın **tamamı** yıllık beyanname son tarihine kadar Türkiye'deki hesabınıza gelmiş olmalı. TL veya döviz fark etmez; Wise veya Payoneer bakiyesi sayılmaz. Kısmi transferde indirim kaybedilir.
+1. Şahıs şirketi kurarsın ([nasıl kurulur](/sahis-sirketi-nasil-kurulur/)).
+2. Her ay mağazanın finansal raporuna göre, ödemeyi yapan şirkete <Terim id="302">302 kodlu</Terim>, %0 KDV'li e-Arşiv faturası kesersin.
+3. Beyannamede hizmet ihracatı kazancını indirim olarak gösterirsin. Matrah sıfıra iner.
+4. Kazancın **tamamı** yıllık beyanname son tarihine kadar Türkiye'deki hesabına gelmiş olmalı. TL veya döviz fark etmez; Wise veya Payoneer bakiyesi sayılmaz. Kısmi transferde indirim kaybedilir.
 
 ### Yükleri
 
 - Defter, aylık KDV beyannamesi, geçici vergi ve yıllık beyanname.
 - Mali müşavir pratikte şart. TÜRMOB asgari aylık ücreti <Fact name="smmmAsgariIsletme" /> (İstanbul, işletme defteri); piyasa genelde daha yüksek.
-- Bağ-Kur primi (bordrolu çalışıyorsanız ayrıca ödemezsiniz).
+- Bağ-Kur primi (bordrolu çalışıyorsan ayrıca ödemezsin).
 - İndirim tutarı eşiği geçerse YMM tasdik raporu ([eşikler](/hizmet-ihracati-istisnasi/)).
 
-<CalculatorCTA title="Şahıs şirketi yolunda elinize ne geçer?" description="Aylık gelirinizi ve kuru girin; %100 hizmet ihracatı indirimi, Bağ-Kur ve mali müşavir gideri dahil net kazancınızı görün." />
+<CalculatorCTA title="Şahıs şirketi yolunda eline ne geçer?" description="Aylık gelirini ve kuru gir; %100 hizmet ihracatı indirimi, Bağ-Kur ve mali müşavir gideri dahil net kazancını gör." />
 
-## Uygulamanız Türkiye'de de kullanılıyorsa
+## Uygulaman Türkiye'de de kullanılıyorsa
 
 GİB'e göre uygulama Türkiye'de de indirilebiliyorsa indirimin tamamı düşer ve KDV hesaplanır. Sık anılan Ekim 2025 Danıştay kararı bir KDV davası; bu indirimi çözmüyor.
 
 Pratikte iki seçenek var:
 
-- **Türkiye'yi mağazadan çıkarın** (App Store Connect: Pricing and Availability; Play Console: Countries/Regions). Bu ileriye dönük etkilidir, geçmiş yılları kurtarmaz.
-- **Türkiye'de kalın** ve inceleme riskini kabul edin. Risk istemiyorsanız Yol 1 daha uygun.
+- **Türkiye'yi mağazadan çıkar** (App Store Connect: Pricing and Availability; Play Console: Countries/Regions). Bu ileriye dönük etkilidir, geçmiş yılları kurtarmaz.
+- **Türkiye'de kal** ve inceleme riskini kabul et. Risk istemiyorsan Yol 1 daha uygun.
 
-Kararı mali müşavirinizle verin.
+Kararı mali müşavirinle ver.
 
 ## Mağazaya fatura nasıl kesilir
 
@@ -105,31 +105,31 @@ Kararı mali müşavirinizle verin.
 | --- | --- |
 | App Store (Türkiye, Avrupa, çoğu ülke) | Apple Distribution International Ltd., Cork, İrlanda |
 | App Store (ABD, Japonya vb.) | Bölgeye göre başka Apple şirketleri |
-| Google Play | Google'ın İrlanda'daki şirketi (Play Console'dan teyit edin) |
+| Google Play | Google'ın İrlanda'daki şirketi (Play Console'dan teyit et) |
 | AdMob ve diğer reklam ağları | Ödeme belgesindeki yurt dışı şirket |
 
-Birden fazla Apple şirketinden gelir alıyorsanız faturayı nasıl böleceğinizi müşavirinizle netleştirin. VKN alanına **2222222222** yazılır.
+Birden fazla Apple şirketinden gelir alıyorsan faturayı nasıl böleceğini müşavirinle netleştir. VKN alanına **2222222222** yazılır.
 
 ### Nasıl
 
 - e-Arşiv, %0 KDV, istisna kodu 302.
 - Para birimi ödemenin geldiği döviz veya TL.
-- Tutar genelde net: mağaza komisyonu düşülmüş hali. Hangi yöntemi seçerseniz her ay aynısını uygulayın.
+- Tutar genelde net: mağaza komisyonu düşülmüş hali. Hangi yöntemi seçersen her ay aynısını uygula.
 
 Örnek: [302 Fatura Örneği](/302-11-1-a-fatura-ornegi/).
 
-Apple ve Google, Türk kullanıcıdan aldıkları KDV'yi kendileri öder; bu sizin işiniz değil. Mağazaların istediği ABD vergi formu (genellikle W-8BEN) da Türkiye'deki verginizi değiştirmez.
+Apple ve Google, Türk kullanıcıdan aldıkları KDV'yi kendileri öder; bu senin işin değil. Mağazaların istediği ABD vergi formu (genellikle W-8BEN) da Türkiye'deki vergini değiştirmez.
 
-## Hangi yol size uygun
+## Hangi yol sana uygun
 
-| Durumunuz | Yol |
+| Durumun | Yol |
 | --- | --- |
-| Kazanç 5,3 milyon TL altında, sade yapı istiyorsunuz | Yol 1 |
+| Kazanç 5,3 milyon TL altında, sade yapı istiyorsun | Yol 1 |
 | Kazanç düzenli olarak 5,3 milyon TL üstünde | Yol 2 |
-| %0 vergi istiyorsunuz, Türkiye pazarı önemsiz | Yol 2 + Türkiye'yi çıkarın |
-| Türkiye'de çok kullanıcınız var, risk istemiyorsunuz | Yol 1 |
+| %0 vergi istiyorsun, Türkiye pazarı önemsiz | Yol 2 + Türkiye'yi çıkar |
+| Türkiye'de çok kullanıcın var, risk istemiyorsun | Yol 1 |
 
-Örnek: 3.000.000 TL kazançta Yol 1'de vergi 450.000 TL, Yol 2'de sıfır. Karşılığında mali müşavir ve YMM ücreti ödersiniz.
+Örnek: 3.000.000 TL kazançta Yol 1'de vergi 450.000 TL, Yol 2'de sıfır. Karşılığında mali müşavir ve YMM ücreti ödersin.
 
 ## Sonraki adımlar
 
@@ -139,4 +139,4 @@ Apple ve Google, Türk kullanıcıdan aldıkları KDV'yi kendileri öder; bu siz
 
 ---
 
-*Bu içerik bilgilendirme amaçlıdır, mali danışmanlık yerine geçmez. Kararınızı mali müşavirinizle verin.*
+*Bu içerik bilgilendirme amaçlıdır, mali danışmanlık yerine geçmez. Kararını mali müşavirinle ver.*

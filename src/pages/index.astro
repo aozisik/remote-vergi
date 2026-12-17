@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Calculator from '../components/Calculator.astro';
 import Fact from '../components/Fact.astro';
-import { getGuides } from '../data/guides';
 import { deadlines, formatDate } from '../data/takvim';
 import Illustration from '../components/Illustration.astro';
 import {
@@ -11,7 +10,6 @@ import {
   personas,
 } from '../data/site';
 
-const guideCount = (await getGuides()).length;
 const today = new Date().toISOString().slice(0, 10);
 const commonDeadlines = deadlines
   .filter((d) => d.audience === 'herkes')
@@ -153,19 +151,19 @@ const dateModified = '2026-05-07';
           2026 mevzuatına göre güncel
         </p>
         <h1 class="mt-5 text-[clamp(2.25rem,1.2rem+2.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-900">
-          <span class="md:block">Yurt dışına çalışıyorsun.</span>
+          <span class="md:block">Yurt dışına çalışanlar için</span>
           <span class="relative inline-block">
-            Vergisi
+            vergi
             <svg class="pen-underline absolute left-0 -bottom-2 w-full h-4 text-brand-500" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
               <path d="M3 11c38-6 92-9 194-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
             </svg>
           </span>
-          karışık olmak zorunda değil.
+          rehberi
         </h1>
         <p class="mt-5 max-w-2xl text-[17px] md:text-[18px] leading-relaxed text-slate-700">
-          Türkiye'den yabancı şirketlere çalışan yazılımcı, uygulama ve oyun
-          geliştiricileri için vergi, şirket ve fatura rehberi. Sade dille,
-          kaynağıyla, ücretsiz.
+          Türkiye'den yabancı şirketlere çalışan yazılımcılar, uygulama ve oyun
+          geliştiricileri şirket kurmayı, fatura kesmeyi ve vergisini
+          hesaplamayı burada bulur.
         </p>
 
         <form class="mt-8 max-w-xl" data-hero-search role="search">
@@ -258,16 +256,15 @@ const dateModified = '2026-05-07';
   <!-- Need-based tiles -->
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
     <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em] text-slate-900">
-      Bugün ne yapmak istiyorsun?
+      Ne yapacaksın?
     </h2>
-    <p class="mt-2 text-[17px] text-slate-600">Bir iş seç, seni doğru rehbere götürelim.</p>
     <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {
         [
           { href: '/sahis-sirketi-nasil-kurulur/', icon: 'company', tone: 'rose', title: 'Şirketimi açacağım', blurb: 'Adım adım şahıs şirketi kurulumu' },
           { href: '/302-11-1-a-fatura-ornegi/', icon: 'invoice', tone: 'mint', title: 'İlk faturamı keseceğim', blurb: 'e-Arşiv\'de hangi alana ne yazılır' },
           { href: '/yurtdisindan-odeme-alma/', icon: 'transfer', tone: 'sky', title: 'Parayı Türkiye\'ye getireceğim', blurb: 'Wise, Payoneer ve banka süreci' },
-          { href: '#hesapla', icon: 'calculator', tone: 'amber', title: 'Ne kadar vergi öderim?', blurb: '30 saniyede net kazancını gör' },
+          { href: '#hesapla', icon: 'calculator', tone: 'amber', title: 'Ne kadar vergi öderim?', blurb: 'Net kazancını hesapla' },
           { href: '/sahis-sirketi-maliyet/', icon: 'pen', tone: 'lilac', title: 'Aylık giderimi bilmek istiyorum', blurb: 'Bağ-Kur, mali müşavir, damga vergisi' },
           { href: '/hizmet-ihracati-istisnasi/', icon: 'calendar', tone: 'rose', title: 'Beyanname zamanı geldi', blurb: '%100 indirim ve YMM tasdiki' },
           { href: '/upwork-vergi/', icon: 'laptop', tone: 'mint', title: 'Upwork\'ten gelirim var', blurb: 'Faturayı kime, ne tutarla kesersin' },
@@ -291,7 +288,7 @@ const dateModified = '2026-05-07';
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
     <div class="rounded-[2rem] bg-slate-900 text-white p-7 md:p-12">
       <div class="max-w-2xl">
-        <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em]">Sana özel yol haritası</h2>
+        <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em]">Mesleğine göre yol haritası</h2>
         <p class="mt-2 text-[17px] text-slate-300">
           Ne iş yaptığını seç, baştan sona hangi adımları atacağını sırayla
           gösterelim.
@@ -320,7 +317,7 @@ const dateModified = '2026-05-07';
   <section id="hesapla" class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24 scroll-mt-20">
     <div class="max-w-2xl">
       <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em] text-slate-900">
-        Elinde ne kalıyor? Hemen hesapla.
+        Net kazanç hesaplayıcı
       </h2>
       <p class="mt-2 text-[17px] text-slate-600">
         Aylık döviz gelirini gir. Bağ-Kur, mali müşavir, damga vergisi ve
@@ -335,9 +332,8 @@ const dateModified = '2026-05-07';
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em] text-slate-900">
-          Bu yıl bilmen gereken rakamlar
+          2026 rakamları
         </h2>
-        <p class="mt-2 text-[17px] text-slate-600">2026 için, tek bakışta.</p>
       </div>
       <a href="/sozluk/" class="text-[15px] font-semibold text-brand-700 hover:text-brand-800">Terimler ne demek? Sözlük →</a>
     </div>
@@ -381,31 +377,27 @@ const dateModified = '2026-05-07';
   <!-- Trust -->
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
     <h2 class="text-[28px] md:text-[36px] font-bold tracking-[-0.025em] text-slate-900">
-      Neden bize güvenebilirsin?
+      Bilgiler nereden geliyor?
     </h2>
     <div class="mt-8 grid gap-10 md:grid-cols-3">
       <div>
-        <p class="num text-[40px] font-semibold tracking-tight text-slate-900">{guideCount}</p>
-        <p class="mt-1 text-[17px] font-semibold text-slate-900">rehber, her birinde tarih</p>
+        <p class="text-[17px] font-semibold text-slate-900">Her rehberde kontrol tarihi</p>
         <p class="mt-2 text-[15px] leading-relaxed text-slate-600">
           Her rehberin başında en son ne zaman kontrol edildiği ve dayandığı
           mevzuat yazar. Eskiyen bilgi gizlenmez.
         </p>
       </div>
       <div>
-        <p class="num text-[40px] font-semibold tracking-tight text-slate-900">%100</p>
-        <p class="mt-1 text-[17px] font-semibold text-slate-900">açık kaynak</p>
+        <p class="text-[17px] font-semibold text-slate-900">Kaynak kodu açık</p>
         <p class="mt-2 text-[15px] leading-relaxed text-slate-600">
           Sitenin tamamı GitHub'da. Yanlış bir şey görürsen herkes gibi sen de
           düzeltme önerebilirsin.
         </p>
       </div>
       <div>
-        <p class="num text-[40px] font-semibold tracking-tight text-slate-900">0 ₺</p>
-        <p class="mt-1 text-[17px] font-semibold text-slate-900">satış, reklam, danışmanlık</p>
+        <p class="text-[17px] font-semibold text-slate-900">Satış, reklam, danışmanlık yok</p>
         <p class="mt-2 text-[15px] leading-relaxed text-slate-600">
-          Sana bir şey satmıyoruz. Amaç, mali müşavirinle konuşurken neyin ne
-          olduğunu bilmen.
+          Amaç, mali müşavirinle konuşurken neyin ne olduğunu bilmen.
         </p>
       </div>
     </div>
@@ -423,16 +415,15 @@ const dateModified = '2026-05-07';
         > ile yurt dışına verilen yazılım, mühendislik, mimarlık, tasarım, eğitim
         ve sağlık hizmetlerinde uygulanan kazanç indirimi oranı %80'den <strong
           >%100'e</strong
-        > yükseltildi. Şartların sağlanması durumunda kazancın tamamı gelir vergisinden
-        istisna tutulabilmektedir.
+        > çıktı. Şartları sağlarsan bu kazanca gelir vergisi çıkmaz.
       </p>
 
       <h3>YMM tasdik raporu zorunluluğu</h3>
       <p>
         49 No'lu Genel Tebliğ ile birlikte <a href="/hizmet-ihracati/"
           >hizmet ihracatı kazanç indiriminden</a
-        > yararlanmak için belirli eşiklerin aşılması durumunda Yeminli Mali Müşavir
-        tasdik raporu hazırlatmanız zorunludur:
+        > yararlanırken belirli eşikler aşılırsa Yeminli Mali Müşavir tasdik
+        raporu zorunlu:
       </p>
       <ul>
         <li>
@@ -443,10 +434,10 @@ const dateModified = '2026-05-07';
           Toplam istisna ve indirimler <strong><Fact name="ymmToplamEsik" /></strong>'yi aşıyorsa
           zorunlu.
         </li>
-        <li>Beyanname verme süresinden itibaren 2 ay içinde ibraz edilmelidir.</li>
+        <li>Rapor, beyanname süresinden sonraki 2 ay içinde verilir.</li>
         <li>
-          Süresinde ibraz edilmezse istisna iptal, asgari 400.000 ₺ özel
-          usulsüzlük cezası.
+          Süresinde verilmezse indirim kaybedilebilir ve en az
+          <Fact name="ymmCezaAsgari" /> ceza kesilir.
         </li>
       </ul>
 
@@ -458,23 +449,21 @@ const dateModified = '2026-05-07';
           >Mühendis, mimar, doktor, avukat, mali müşavir, sanatçı</strong
         > gibi Vergi Usul Kanunu'nda sayılan meslek mensupları <strong
           >serbest meslek erbabı</strong
-        > olarak kayıt yaptırabilir ve hizmetleri için <em
+        > olarak kaydolabilir ve <em
           >serbest meslek makbuzu</em
-        > düzenler. <strong
+        > keser. <strong
           >Yazılımcı, dijital tasarımcı, içerik üreticisi, dijital
           pazarlamacı</strong
-        > gibi roller ise yasal sınıflandırmada serbest meslek sayılmadığı için <strong
+        > gibi roller yasal sınıflandırmada serbest meslek sayılmadığı için <strong
           ><a href="/sahis-sirketi/">şahıs şirketi (ticari kazanç)</a></strong
         > üzerinden fatura keser.
       </p>
       <p>
         Yurt dışı hizmet ihracatı %100 kazanç istisnası <strong
           >her iki yapı için de geçerli</strong
-        >; kazanç indirimi şartları (faturanın yurt dışı müşteri adına
-        kesilmesi, dövizin Türkiye'ye getirilmesi) aynıdır. Hangi yapı sizin için
-        uygunsa onunla ilerleyebilirsiniz; ikisi arasında gider kalemleri ve
-        stopaj uygulamaları farklılık gösterdiği için bir mali müşavire
-        danışmanız önerilir.
+        >; şartlar (faturanın yurt dışı müşteri adına kesilmesi, kazancın
+        Türkiye'ye getirilmesi) aynı. Gider kalemleri ve stopaj iki yapıda
+        farklı olduğu için seçimi mali müşavirinle yap.
       </p>
 
       <h4>%100 istisnadan nasıl yararlanılır?</h4>
@@ -489,12 +478,12 @@ const dateModified = '2026-05-07';
       <h4>Genç girişimci desteği 2026'da hâlâ var mı?</h4>
       <p>
         Gelir vergisi tarafı yürürlükte: 29 yaşını doldurmamış ve ilk defa iş
-        kuran girişimciler için 3 takvim yılı boyunca 400.000 ₺'ye kadar kazanç
-        istisnası uygulanır. Ancak <strong
-          >1 Ocak 2026 sonrasında işe başlayanlar için Bağ-Kur prim desteği
-          kaldırılmıştır.</strong
-        > %100 hizmet ihracatı istisnasından yararlananlar için bu istisna ek bir
-        vergi avantajı sağlamadığından hesaplayıcıdan çıkarılmıştır.
+        kuranlar için 3 takvim yılı boyunca 400.000 ₺'ye kadar kazanç istisnası
+        var. Ancak <strong
+          >1 Ocak 2026'dan sonra işe başlayanlar için Bağ-Kur prim desteği
+          kalktı.</strong
+        > %100 hizmet ihracatı indiriminden yararlananlara ek avantaj
+        sağlamadığı için bu istisna hesaplayıcıda yok.
       </p>
 
       <h3>2026 oran ve limitleri</h3>
@@ -531,10 +520,7 @@ const dateModified = '2026-05-07';
   <!-- Sign-off -->
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
     <div class="hero rounded-[2rem] px-7 py-12 md:px-12 md:py-16 text-center">
-      <p class="text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-bold tracking-[-0.03em] text-slate-900 leading-tight">
-        Sen işine bak, vergiyi biz sadeleştirdik.
-      </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <div class="flex flex-wrap justify-center gap-3">
         <a href="#hesapla" class="inline-flex items-center h-12 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-[15px] font-semibold transition">Net kazancımı hesapla</a>
         <a href="/rehberler/" class="inline-flex items-center h-12 px-6 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-slate-900 text-[15px] font-semibold transition">Tüm rehberler</a>
       </div>

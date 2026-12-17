@@ -67,7 +67,7 @@ export const calculate = async (form: MixedForm): Promise<ResultLine[]> => {
   ) {
     return [
       [
-        'Geliri ve kuru eksiksiz girin (yurt dışı ve yurt içi toplamı 0 olamaz).',
+        'Geliri ve kuru eksiksiz gir (yurt dışı ve yurt içi toplamı 0 olamaz).',
         '',
         null,
         null,

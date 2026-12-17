@@ -20,20 +20,20 @@ sources:
     url: "https://www.alomaliye.com/2026/04/20/yurt-disi-mukimlere-verilen-hizmetlerde-kazanc-indirimi/"
 faq:
   - question: "Merchant of Record (MoR) ne demek?"
-    answer: "Son kullanıcıya yapılan satışın yasal satıcısı olan platform: faturayı o keser, KDV'yi o toplar. Sizin müşteriniz son kullanıcı değil, MoR'dur."
+    answer: "Son kullanıcıya yapılan satışın yasal satıcısı olan platform: faturayı o keser, KDV'yi o toplar. Senin müşterin son kullanıcı değil, MoR'dur."
   - question: "Stripe da bir Merchant of Record mi?"
-    answer: "Klasik Stripe değil: orada satıcı sizsiniz. Stripe'ın MoR ürünü Managed Payments da Türkiye'deki işletmeleri desteklemiyor (Aralık 2026)."
+    answer: "Klasik Stripe değil: orada satıcı sensin. Stripe'ın MoR ürünü Managed Payments da Türkiye'deki işletmeleri desteklemiyor (Aralık 2026)."
   - question: "Türk kullanıcılar ürünümü satın alırsa kazanç indirimi etkilenir mi?"
-    answer: "Etkileyebilir: GİB, ürün Türkiye'de de kullanılıyorsa indirimi kabul etmiyor. Satış sayfanızda Türkiye'yi kapatarak bu riski büyük ölçüde azaltabilirsiniz."
+    answer: "Etkileyebilir: GİB, ürün Türkiye'de de kullanılıyorsa indirimi kabul etmiyor. Satış sayfanda Türkiye'yi kapatarak bu riski büyük ölçüde azaltabilirsin."
 ---
 
 import CalculatorCTA from '../../components/CalculatorCTA.astro';
 
 # Merchant of Record: Polar, Paddle, LemonSqueezy
 
-**Kısaca:** Faturayı son müşteriye değil, MoR'un yurt dışı şirketine kesersiniz: KDV'siz, <Terim id="302">302</Terim> koduyla, size aktarılan net tutar üzerinden. Son kullanıcı KDV'si MoR'un işidir. Kazancın tamamını beyanname süresine kadar Türkiye'ye getirirseniz hizmet ihracatı kazanç indirimi (<Fact name="hizmetIhracatiIndirimi" />) uygulanabilir.
+**Kısaca:** Faturayı son müşteriye değil, MoR'un yurt dışı şirketine kesersin: KDV'siz, <Terim id="302">302</Terim> koduyla, sana aktarılan net tutar üzerinden. Son kullanıcı KDV'si MoR'un işidir. Kazancın tamamını beyanname süresine kadar Türkiye'ye getirirsen hizmet ihracatı kazanç indirimi (<Fact name="hizmetIhracatiIndirimi" />) uygulanabilir.
 
-**LemonSqueezy kullanıyorsanız:** platform **31 Mart 2027**'de ödeme işlemeyi durduruyor. Önerdiği geçiş yolu Stripe Managed Payments Türkiye'yi desteklemiyor; büyük ihtimalle Polar veya Paddle'a geçmeniz gerekecek. Kapanıştan önce son payout'u Türkiye'ye getirin ve raporları indirin.
+**LemonSqueezy kullanıyorsan:** platform **31 Mart 2027**'de ödeme işlemeyi durduruyor. Önerdiği geçiş yolu Stripe Managed Payments Türkiye'yi desteklemiyor; büyük ihtimalle Polar veya Paddle'a geçmen gerekecek. Kapanıştan önce son payout'u Türkiye'ye getir ve raporları indir.
 
 <CalculatorCTA />
 
@@ -43,12 +43,12 @@ import CalculatorCTA from '../../components/CalculatorCTA.astro';
 
 - Son kullanıcıya faturayı kendi adına keser.
 - Satış vergisini ve KDV'yi kendi adına toplar, yatırır.
-- Ödeme itirazlarını (chargeback) yürütür, ama tutarı sonraki payout'unuzdan düşer.
-- Komisyonunu kesip net tutarı size aktarır.
+- Ödeme itirazlarını (chargeback) yürütür, ama tutarı sonraki payout'undan düşer.
+- Komisyonunu kesip net tutarı sana aktarır.
 
-Stripe gibi bir ödeme işlemcisi bunları yapmaz: orada satıcı, fatura kesen ve KDV sorumlusu sizsiniz. Türkiye zaten Stripe'ın desteklediği ülkeler arasında değil.
+Stripe gibi bir ödeme işlemcisi bunları yapmaz: orada satıcı, fatura kesen ve KDV sorumlusu sensin. Türkiye zaten Stripe'ın desteklediği ülkeler arasında değil.
 
-## Faturayı kime kesersiniz
+## Faturayı kime kesersin
 
 | Platform | Tüzel kişi | Ülke |
 | --- | --- | --- |
@@ -57,21 +57,21 @@ Stripe gibi bir ödeme işlemcisi bunları yapmaz: orada satıcı, fatura kesen 
 | Paddle (ABD'deki satışlar) | Paddle.com Inc. | ABD |
 | LemonSqueezy | Lemon Squeezy, LLC | ABD |
 
-Tam unvan ve adresi payout raporundan veya sözleşmeden alın, yılda bir kontrol edin.
+Tam unvan ve adresi payout raporundan veya sözleşmeden al, yılda bir kontrol et.
 
 ## Fatura nasıl kesilir
 
 - <Terim id="e-arsiv">e-Arşiv</Terim> fatura, KDV yok, istisna kodu **302**.
 - Müşteri alanına MoR'un tüzel kişisi; VKN alanına **2222222222**.
-- Tutar: size aktarılan net tutar. Son kullanıcı KDV'sini eklemeyin.
-- Tarih: payout raporunun tarihi. Yasal süre 7 gün; paranın bankaya geçmesini beklemeyin.
-- Son kullanıcıya ayrıca fatura kesmeyin. En sık yapılan hata bu.
+- Tutar: sana aktarılan net tutar. Son kullanıcı KDV'sini ekleme.
+- Tarih: payout raporunun tarihi. Yasal süre 7 gün; paranın bankaya geçmesini bekleme.
+- Son kullanıcıya ayrıca fatura kesme. En sık yapılan hata bu.
 
-**Örnek:** Alman müşteri KDV dahil €99 öder. Polar içindeki %19 KDV'yi (yaklaşık €15,81) Almanya'ya yatırır, komisyonunu (diyelim €4) keser. Size yaklaşık €79 kalır; faturanız €79.
+**Örnek:** Alman müşteri KDV dahil €99 öder. Polar içindeki %19 KDV'yi (yaklaşık €15,81) Almanya'ya yatırır, komisyonunu (diyelim €4) keser. Sana yaklaşık €79 kalır; faturan €79.
 
-Bazı mali müşavirler brütü hasılat, komisyonu gider yazar; kazanç aynı çıkar. Bir yöntem seçip her dönem aynısını uygulayın.
+Bazı mali müşavirler brütü hasılat, komisyonu gider yazar; kazanç aynı çıkar. Bir yöntem seçip her dönem aynısını uygula.
 
-KDV beyannamesinde yalnızca MoR'a kestiğiniz faturayı 302 satırına yazarsınız. MoR'un topladığı KDV sizin beyannamenize girmez.
+KDV beyannamesinde yalnızca MoR'a kestiğin faturayı 302 satırına yazarsın. MoR'un topladığı KDV senin beyannamene girmez.
 
 Şablon: [302 Fatura Örneği](/302-11-1-a-fatura-ornegi/).
 
@@ -79,9 +79,9 @@ KDV beyannamesinde yalnızca MoR'a kestiğiniz faturayı 302 satırına yazarsı
 
 Kazancın <Fact name="hizmetIhracatiIndirimi" />'ü vergi matrahından düşülür. MoR'da müşteri yurt dışı şirket ve fatura 302 kodlu olduğu için temel şartlar sağlanır. İki noktaya dikkat:
 
-**1. Kazancın tamamı Türkiye'ye gelmeli.** Beyanname süresine kadar (gelir vergisinde 31 Mart). TL ya da döviz fark etmez. MoR bakiyesinde bekleyen para, payout eşiğinin altında kalan dahil, gelmiş sayılmaz. Yıl sonunda bakiyeyi kontrol edin, gerekirse manuel payout isteyin.
+**1. Kazancın tamamı Türkiye'ye gelmeli.** Beyanname süresine kadar (gelir vergisinde 31 Mart). TL ya da döviz fark etmez. MoR bakiyesinde bekleyen para, payout eşiğinin altında kalan dahil, gelmiş sayılmaz. Yıl sonunda bakiyeyi kontrol et, gerekirse manuel payout iste.
 
-**2. Türk kullanıcılara satış risk.** GİB, ürün Türkiye'de de kullanılıyorsa indirimi kabul etmiyor. Bu görüş uygulama mağazaları için verildi; MoR'da da aynısı beklenebilir. Checkout'ta Türkiye'yi kapatın, ayarın ekran görüntüsünü tarihiyle saklayın. Türkiye pazarı sizin için önemliyse mali müşavirinizle konuşun. Ayrıntı: [App Store ve Google Play](/app-store-play-store-vergi/).
+**2. Türk kullanıcılara satış risk.** GİB, ürün Türkiye'de de kullanılıyorsa indirimi kabul etmiyor. Bu görüş uygulama mağazaları için verildi; MoR'da da aynısı beklenebilir. Checkout'ta Türkiye'yi kapat, ayarın ekran görüntüsünü tarihiyle sakla. Türkiye pazarı senin için önemliyse mali müşavirinle konuş. Ayrıntı: [App Store ve Google Play](/app-store-play-store-vergi/).
 
 İndirim tutarı eşiği aşarsa <Terim id="ymm">YMM</Terim> tasdik raporu da gerekir: [Hizmet İhracatı rehberi](/hizmet-ihracati/).
 
@@ -89,10 +89,10 @@ Kazancın <Fact name="hizmetIhracatiIndirimi" />'ü vergi matrahından düşül�
 
 Vergi açısından fark yok: hepsine aynı 302 faturası kesilir. Seçim ürün ve komisyona kalır.
 
-- **Polar.sh:** Geliştirici dostu API. Ücretli planda işlem ücreti düşüyor.
-- **Paddle:** SaaS odaklı, uyum tarafı olgun.
+- **Polar.sh:** Geliştiricilere yönelik. Ücretli planda işlem ücreti düşüyor.
+- **Paddle:** SaaS odaklı.
 - **Gumroad:** 1 Ocak 2025'ten beri tüm satışlarda MoR.
-- **itch.io:** Yalnızca "Collected by itch.io" modunda MoR; "Direct to you" modunda satıcı sizsiniz. Vergi formunda vergi numaranızı verin, yoksa varsayılan %30 stopaj kesilir. Bkz. [oyun geliştirici yol haritası](/oyun-gelistirici/).
+- **itch.io:** Yalnızca "Collected by itch.io" modunda MoR; "Direct to you" modunda satıcı sensin. Vergi formunda vergi numaranı ver, yoksa varsayılan %30 stopaj kesilir. Bkz. [oyun geliştirici yol haritası](/oyun-gelistirici/).
 - **LemonSqueezy:** Kapanıyor, yeni ürün için seçenek değil.
 
 ## Sonraki adımlar
@@ -103,4 +103,4 @@ Vergi açısından fark yok: hepsine aynı 302 faturası kesilir. Seçim ürün 
 
 ---
 
-*Bu içerik bilgilendirme amaçlıdır ve mali danışmanlık hizmeti yerine geçmez. Vergi planlamanız için bir mali müşavire başvurunuz.*
+*Bu içerik bilgilendirme amaçlıdır ve mali danışmanlık hizmeti yerine geçmez. Vergi planlaman için bir mali müşavire başvur.*
