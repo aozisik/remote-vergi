@@ -4,7 +4,7 @@ import { BRACKETS, CURRENCIES } from '../scripts/ymm';
 
 const title = 'YMM Tasdik Ücreti Ne Kadar? (2026 Gerçek Teklifler) | Remote Vergi';
 const description =
-  'Hizmet ihracatı kazanç indirimi için YMM tasdik raporu ücretleri ne kadar? Aylık gelirinizi girin, benzer cirodaki kişilerin aldığı gerçek YMM tekliflerini görün ve kendi teklifinizi karşılaştırın.';
+  'Hizmet ihracatı kazanç indirimi için YMM tasdik raporu ücretleri ne kadar? Aylık gelirini gir, benzer cirodaki kişilerin aldığı gerçek YMM tekliflerini gör ve kendi teklifini karşılaştır.';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -48,10 +48,10 @@ const faqSchema = {
         YMM tasdik ücreti ne kadar?
       </h1>
       <p class="mt-3 text-[15px] leading-relaxed text-slate-600">
-        49 No'lu Tebliğ ile, hizmet ihracatı kazanç indiriminiz
+        49 No'lu Tebliğ ile, hizmet ihracatı kazanç indirimin
         <strong class="text-slate-900">560.000 TL</strong>'yi (2026 kazançları) aştığında YMM tasdik
-        raporu zorunlu. Fiyatlar her yerde çok farklı çıkıyor. Aylık gelirinizi
-        girin, benzer cirodaki kişilerin aldığı gerçek teklifleri görün.
+        raporu zorunlu. Fiyatlar her yerde çok farklı çıkıyor. Aylık gelirini
+        gir, benzer cirodaki kişilerin aldığı gerçek teklifleri gör.
       </p>
     </div>
 
@@ -184,7 +184,7 @@ const faqSchema = {
       Veriler yükleniyor...
     </div>
     <div x-show="error" x-cloak class="mt-10 card p-5 text-[14px] text-slate-600">
-      Veriler şu an yüklenemedi. Lütfen birazdan tekrar deneyin.
+      Veriler şu an yüklenemedi. Lütfen birazdan tekrar dene.
     </div>
 
     <!-- All brackets -->
@@ -239,7 +239,7 @@ const faqSchema = {
     <p class="mt-10 text-[12px] leading-relaxed text-slate-400">
       Bu sayfa bilgilendirme amaçlıdır, vergi danışmanlığı değildir. Veriler
       kullanıcı beyanına dayanır ve yalnızca anonim toplamlar olarak gösterilir.
-      Kesin bilgi için bir mali müşavir veya YMM ile görüşün.
+      Kesin bilgi için bir mali müşavir veya YMM ile görüş.
     </p>
 
     <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-brand-600">
@@ -364,7 +364,7 @@ const faqSchema = {
           (window as any).plausible?.('YMM Quote Submitted');
           await this.load();
         } catch (e) {
-          this.formError = 'Gönderilemedi, lütfen tekrar deneyin.';
+          this.formError = 'Gönderilemedi, lütfen tekrar dene.';
         } finally {
           this.submitting = false;
         }
