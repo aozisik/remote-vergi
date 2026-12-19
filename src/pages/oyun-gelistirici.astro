@@ -56,12 +56,15 @@ import Terim from '../components/Terim.astro';
   >
     <p>
       Yalnızca mobil gelirin varsa <Fact name="uygulamaOzelHesapStopaji" />
-      özel hesap yolu bir seçenek. Steam, itch.io, konsol veya yayıncı geliri
+      <a href="/20b-istisnasi/">özel hesap yolu</a> bir seçenek. Steam, itch.io, konsol veya yayıncı geliri
       bu yola girmez; <Terim id="sahis-sirketi">şahıs şirketi</Terim> aç.
     </p>
   </Step>
 
-  <Step title="W-8BEN formunu doldur">
+  <Step
+    title="W-8BEN formunu doldur"
+    links={[{ href: '/w-8ben-formu/', label: 'W-8BEN nasıl doldurulur' }]}
+  >
     <p>
       Steam ödeme öncesi bu ABD vergi formunu ister. Form yoksa ABD
       satışlarından %30 <Terim id="stopaj">stopaj</Terim> keser. Türk vergi

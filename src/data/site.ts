@@ -3,7 +3,7 @@
 // src/data/guides.ts); their frontmatter names the topic and personas they
 // belong to, so a new guide shows up in nav, hubs and related lists on its own.
 
-export type TopicId = 'baslangic' | 'sirket' | 'fatura' | 'platform' | 'kariyer';
+export type TopicId = 'baslangic' | 'istisna' | 'sirket' | 'fatura' | 'platform' | 'kariyer';
 
 export interface Topic {
   id: TopicId;
@@ -50,6 +50,11 @@ export const topics: Topic[] = [
     blurb: '%100 kazanç indirimi, şartları ve YMM tasdiki',
   },
   {
+    id: 'istisna',
+    title: 'Vergi istisnaları',
+    blurb: 'Hangi istisna kime, hangi sınırla',
+  },
+  {
     id: 'sirket',
     title: 'Şahıs şirketi',
     blurb: 'Kuruluş, aylık giderler ve net kazanç',
@@ -73,6 +78,11 @@ export const topics: Topic[] = [
 
 export const tools: Tool[] = [
   {
+    href: '/buradan-basla/',
+    title: 'Buradan başla',
+    blurb: 'Birkaç soruyla sana uyan yolu bul',
+  },
+  {
     href: '/vergi-takvimi/',
     title: 'Vergi takvimi',
     blurb: 'Sadece senin son tarihlerin, takvimine abone ol',
@@ -89,8 +99,8 @@ export const tools: Tool[] = [
   },
   {
     href: '/app-store-play-store-vergi/#hesaplayici',
-    title: 'Uygulama geliri karşılaştırma',
-    blurb: '%15 stopaj ile şahıs şirketi yolu yan yana',
+    title: '20/B mi, şahıs şirketi mi?',
+    blurb: '20/B ile şahıs şirketi yan yana, kesişim grafiğiyle',
   },
   {
     href: '/ymm-tasdik-ucreti/',

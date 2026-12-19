@@ -1,0 +1,231 @@
+---
+// Flow chart for /sirket-acmali-miyim/: two yes/no questions down a spine.
+// "Evet" leaves to the side with the answer, "Hayır" continues down to the
+// next question, and the spine ends in the case where a company is needed.
+import { formatFact } from '../data/facts';
+
+interface Answer {
+  verdict: string;
+  text: string;
+  href: string;
+  label: string;
+}
+
+const questions: { q: string; hint: string; yes: Answer }[] = [
+  {
+    q: 'Bordrolu musun?',
+    hint: 'Deel, Remote gibi bir aracı seni çalışan olarak işe aldıysa',
+    yes: {
+      verdict: 'Şirket gerekmez',
+      text: 'Gelirin ücret sayılır, vergin maaşından kesilir.',
+      href: '/yurtdisina-remote-calismak/',
+      label: 'Sözleşmeli çalışmayla farkı',
+    },
+  },
+  {
+    q: 'Gelirin yalnızca mobil mağaza ya da sosyal medyadan mı?',
+    hint: 'App Store, Google Play, YouTube, Instagram',
+    yes: {
+      verdict: 'Şirket gerekmez',
+      text: `Mük. 20/B: geliri bankadaki tek hesapta toplarsın, banka ${formatFact('uygulamaOzelHesapStopaji')} keser. Yıllık sınır ${formatFact('uygulamaOzelHesapLimiti')}.`,
+      href: '/20b-istisnasi/',
+      label: '20/B şartları',
+    },
+  },
+];
+
+const last: Answer = {
+  verdict: 'Şirket gerekir',
+  text: 'Yabancı şirkete sözleşmeli çalışma, Upwork, Steam, masaüstü ve SaaS gelirinde fatura kesmen gerekir. Şahıs şirketi ya da serbest meslek kaydı açarsın.',
+  href: '/sahis-sirketi-nasil-kurulur/',
+  label: 'Şahıs şirketi nasıl kurulur',
+};
+---
+
+<div class="akis not-prose my-10" role="group" aria-label="Şirket açmalı mıyım akış şeması">
+  <p class="akis-start">Yurt dışından gelirin var</p>
+  <span class="akis-down" aria-hidden="true"></span>
+
+  {
+    questions.map((item) => (
+      <>
+        <div class="akis-row">
+          <div class="akis-q">
+            <p class="text-[17px] font-semibold leading-snug text-slate-900">{item.q}</p>
+            <p class="mt-1 text-[14px] leading-snug text-slate-600">{item.hint}</p>
+          </div>
+          <span class="akis-side" aria-hidden="true"><span>Evet</span></span>
+          <a href={item.yes.href} class="akis-a akis-a--no group">
+            <span class="sr-only">Evet ise: </span>
+            <span class="block text-[17px] font-bold text-gain-800">{item.yes.verdict}</span>
+            <span class="mt-1 block text-[14px] leading-snug text-slate-700">{item.yes.text}</span>
+            <span class="mt-2 block text-[14px] font-semibold text-brand-700 group-hover:text-brand-800">{item.yes.label} →</span>
+          </a>
+        </div>
+        <span class="akis-down akis-down--label" aria-hidden="true"><span>Hayır</span></span>
+      </>
+    ))
+  }
+
+  <div class="akis-row">
+    <a href={last.href} class="akis-a akis-a--yes group">
+      <span class="sr-only">İkisi de hayır ise: </span>
+      <span class="block text-[17px] font-bold text-brand-700">{last.verdict}</span>
+      <span class="mt-1 block text-[14px] leading-snug text-slate-700">{last.text}</span>
+      <span class="mt-2 block text-[14px] font-semibold text-brand-700 group-hover:text-brand-800">{last.label} →</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .akis {
+    --line: oklch(0.68 0.012 262);
+    font-family: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    max-width: 52rem;
+  }
+  .akis-start {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    background: oklch(0.18 0.022 262);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .akis-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .akis-q,
+  .akis-a {
+    border-radius: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    background: white;
+  }
+  .akis-q {
+    border: 2px solid oklch(0.18 0.022 262);
+  }
+  .akis-a {
+    display: block;
+    border: 1px solid oklch(0.85 0.009 262);
+    transition: border-color 0.2s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .akis-a:hover {
+    transform: translateY(-2px);
+  }
+  .akis-a--no {
+    background: oklch(0.97 0.02 160);
+    border-color: oklch(0.86 0.06 160);
+  }
+  .akis-a--yes {
+    background: oklch(0.97 0.014 26);
+    border-color: oklch(0.88 0.06 26);
+  }
+
+  /* Connectors. Down: a line with an arrow head. Side: same, turned. */
+  .akis-down {
+    position: relative;
+    display: block;
+    width: 2px;
+    height: 2rem;
+    margin-left: 2rem;
+    background: var(--line);
+  }
+  .akis-down::after,
+  .akis-side::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid var(--line);
+    border-bottom: 2px solid var(--line);
+  }
+  .akis-down::after {
+    left: 50%;
+    bottom: 1px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .akis-down--label {
+    height: 3rem;
+  }
+  .akis-down--label span,
+  .akis-side span {
+    position: absolute;
+    font-size: 13px;
+    font-weight: 600;
+    color: oklch(0.34 0.022 262);
+    background: oklch(0.992 0.002 262);
+    padding: 0.1rem 0.4rem;
+  }
+  .akis-down--label span {
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-60%);
+    background: none;
+  }
+  /* Mobile: the "Evet" branch drops down and steps in under its question. */
+  .akis-side {
+    position: relative;
+    display: block;
+    width: 2px;
+    height: 2.25rem;
+    margin-left: 3.25rem;
+    background: var(--line);
+  }
+  .akis-side::after {
+    left: 50%;
+    bottom: 1px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  .akis-side span {
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-55%);
+    background: none;
+  }
+  .akis-row > .akis-a--no {
+    margin-left: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .akis-row {
+      grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 1fr);
+      align-items: center;
+    }
+    .akis-row > .akis-a--no {
+      margin-left: 0;
+    }
+    .akis-side {
+      width: auto;
+      height: 2px;
+      margin: 0;
+    }
+    .akis-side::after {
+      left: auto;
+      right: 1px;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+    }
+    .akis-side span {
+      left: 50%;
+      top: 50%;
+      transform: translate(-60%, -50%);
+      background: oklch(0.992 0.002 262);
+    }
+    .akis-row > .akis-a--yes {
+      grid-column: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .akis-a {
+      transition: none;
+    }
+    .akis-a:hover {
+      transform: none;
+    }
+  }
+</style>

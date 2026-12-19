@@ -1,0 +1,105 @@
+---
+// The three routes on /vergi-istisnalari/: each card starts from the reader's
+// situation, shows the one figure that matters and its limit, and leads to the
+// page that explains it. Figures come from src/data/facts.ts.
+import Illustration from './Illustration.astro';
+import { formatFact } from '../data/facts';
+import type { IllustrationName, IllustrationTone } from '../data/site';
+
+interface Card {
+  durum: string;
+  ad: string;
+  deger: string;
+  degerNot: string;
+  satirlar: { etiket: string; metin: string }[];
+  href: string;
+  cta: string;
+  icon: IllustrationName;
+  tone: IllustrationTone;
+}
+
+const cards: Card[] = [
+  {
+    durum: 'App Store, Google Play ya da sosyal medya gelirin varsa',
+    ad: 'Mük. 20/B istisnası',
+    deger: formatFact('uygulamaOzelHesapStopaji'),
+    degerNot: 'stopaj, başka gelir vergisi yok',
+    satirlar: [
+      { etiket: 'Kime', metin: 'Mobil uygulama geliştirici ve sosyal içerik üreticisi' },
+      { etiket: 'Sınır', metin: `Yıllık ${formatFact('uygulamaOzelHesapLimiti')} kazanç` },
+      { etiket: 'Şart', metin: 'Gelirin tamamı bankadaki tek hesapta toplanır' },
+    ],
+    href: '/20b-istisnasi/',
+    cta: '20/B şartları',
+    icon: 'phone',
+    tone: 'sky',
+  },
+  {
+    durum: 'Yurt dışındaki müşteriye fatura kesiyorsan',
+    ad: 'Hizmet ihracatı',
+    deger: formatFact('hizmetIhracatiIndirimi'),
+    degerNot: 'kazanç indirimi, faturada KDV yok',
+    satirlar: [
+      { etiket: 'Kime', metin: 'Yazılım, tasarım, mühendislik gibi kanunda sayılan hizmetler' },
+      { etiket: 'Sınır', metin: `Tutar sınırı yok. İndirim ${formatFact('ymmIndirimEsigi')}'yi aşarsa YMM raporu` },
+      { etiket: 'Şart', metin: 'Kazancın tamamı beyanname tarihine kadar Türkiye\'de' },
+    ],
+    href: '/hizmet-ihracati/',
+    cta: 'Hizmet ihracatı rehberi',
+    icon: 'laptop',
+    tone: 'rose',
+  },
+  {
+    durum: '29 yaşından küçüksen ve ilk kez mükellef oluyorsan',
+    ad: 'Genç girişimci istisnası',
+    deger: formatFact('gencGirisimciIstisnasi'),
+    degerNot: 'yıllık kazanç vergiden muaf',
+    satirlar: [
+      { etiket: 'Kime', metin: 'Şahıs şirketi ya da serbest meslek açan 29 yaş altı' },
+      { etiket: 'Sınır', metin: '3 yıl' },
+      { etiket: 'Şart', metin: 'İlk mükellefiyetin olmalı, işte kendin çalışmalısın' },
+    ],
+    href: '/genc-girisimci-istisnasi/',
+    cta: 'Genç girişimci şartları',
+    icon: 'company',
+    tone: 'amber',
+  },
+];
+---
+
+<!-- Wrapped in a div: the wide article layout caps direct <ul> children at prose width. -->
+<div class="not-prose my-8">
+<ul class="grid gap-4 md:grid-cols-3">
+  {
+    cards.map((c) => (
+      <li>
+        <a
+          href={c.href}
+          class="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 md:p-6 hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-20px_oklch(0.21_0.016_25/0.3)] transition duration-300 ease-out-quart"
+        >
+          <Illustration name={c.icon} tone={c.tone} class="w-12 h-12" />
+          <p class="mt-4 text-[14px] leading-snug text-slate-600">{c.durum}</p>
+          <h2 class="mt-1 text-[20px] font-bold leading-snug tracking-[-0.015em] text-slate-900 group-hover:text-brand-700 transition">
+            {c.ad}
+          </h2>
+          <p class="mt-4 text-[32px] font-bold leading-none tracking-[-0.02em] text-slate-900 tabular-nums">
+            {c.deger}
+          </p>
+          <p class="mt-1.5 text-[14px] text-slate-600">{c.degerNot}</p>
+          <dl class="mt-5 space-y-2.5 border-t border-slate-100 pt-4 text-[14px] leading-snug">
+            {c.satirlar.map((s) => (
+              <div class="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-2">
+                <dt class="font-semibold text-slate-900">{s.etiket}</dt>
+                <dd class="text-slate-700">{s.metin}</dd>
+              </div>
+            ))}
+          </dl>
+          <span class="mt-auto pt-5 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-brand-700">
+            {c.cta} →
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+</div>

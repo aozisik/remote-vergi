@@ -104,6 +104,20 @@ export const glossary: Term[] = [
     guide: '/302-11-1-a-fatura-ornegi/',
   },
   {
+    id: '20b',
+    term: 'Mük. 20/B istisnası',
+    short:
+      'Mobil uygulama ve sosyal içerik gelirini bankadaki tek hesapta toplayanlar için istisna; banka %15 stopaj keser.',
+    guide: '/20b-istisnasi/',
+  },
+  {
+    id: 'genc-girisimci',
+    term: 'Genç girişimci istisnası',
+    short:
+      '29 yaşını doldurmadan ilk kez mükellef olanların kazancının bir kısmını 3 yıl boyunca gelir vergisinden muaf tutan istisna.',
+    guide: '/genc-girisimci-istisnasi/',
+  },
+  {
     id: 'kdv',
     term: 'KDV',
     short:

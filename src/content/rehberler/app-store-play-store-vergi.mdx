@@ -1,7 +1,7 @@
 ---
 title: "App Store ve Google Play Geliri: Türkiye'de Vergi Rehberi (2026)"
 description: "Apple App Store ve Google Play'den gelir alan geliştiriciler için 2026 vergi rehberi: özel banka hesabı ile %15 stopaj yolu, şahıs şirketi ile %0 gelir vergisi yolu, Türkiye kullanıcısı riski ve hangi yolun kime uygun olduğu."
-dateModified: "2026-12-17"
+dateModified: "2026-12-19"
 topic: platform
 navTitle: "App Store ve Google Play vergisi"
 blurb: "%15 stopaj yolu mu, şahıs şirketi mi"
@@ -33,13 +33,13 @@ faq:
 ---
 
 import CalculatorCTA from '../../components/CalculatorCTA.astro';
-import MobileAppCalculator from '../../components/MobileAppCalculator.astro';
+import Hesaplayici from '../../components/Hesaplayici.astro';
 
 # App Store ve Google Play Geliri: Türkiye'de Vergi
 
 Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 
-1. **Özel banka hesabı:** banka her ödemeden <Fact name="uygulamaOzelHesapStopaji" /> keser. Şirket, fatura, defter, KDV yok. Yıllık kazanç sınırı <Fact name="uygulamaOzelHesapLimiti" />.
+1. **Özel banka hesabı ([mük. 20/B istisnası](/20b-istisnasi/)):** banka her ödemeden <Fact name="uygulamaOzelHesapStopaji" /> keser. Şirket, fatura, defter, KDV yok. Yıllık kazanç sınırı <Fact name="uygulamaOzelHesapLimiti" />.
 2. **Şahıs şirketi:** mağazaya aylık fatura kesersin, hizmet ihracatı indirimiyle gelir vergisi %0 olur. Avantajı büyük, ama Türkiye kullanıcısı varsa inceleme riski var.
 
 <CalculatorCTA />
@@ -55,7 +55,7 @@ Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 
 ### Neler kapsamda
 
-Ücretli uygulama, uygulama içi satın alma, abonelik, reklam (AdMob, Unity Ads vb.) ve sponsorluk gelirleri. Yalnızca mobil cihazlar için yazılıp **platform üzerinden** satılan uygulamalar girer. Bir şirkete doğrudan sattığın yazılım, masaüstü ve SaaS gelirleri girmez; onlar için şahıs şirketi gerekir.
+Yalnızca mobil cihazlar için yazılıp **platform üzerinden** satılan uygulamaların geliri: satış, uygulama içi satın alma, abonelik, reklam ve sponsorluk. Bir şirkete doğrudan sattığın yazılım, masaüstü ve SaaS gelirleri girmez. Tam liste ve şartlar: [mük. 20/B istisnası](/20b-istisnasi/).
 
 ### Dikkat edilecekler
 
@@ -64,7 +64,7 @@ Mağaza gelirini Türkiye'de vergilendirmenin iki yolu var:
 - **Gider düşemezsin.** Oran sabit %15'tir.
 - **<Terim id="bagkur">Bağ-Kur</Terim>:** uygulamada SGK genellikle kayıt açıyor. 2026 asgari prim <Fact name="bagkurAsgariAylik" />/ay, borcun yoksa 5 puan indirimle <Fact name="bagkurIndirimliAylik" />.
 
-<MobileAppCalculator />
+<Hesaplayici mode="karsilastir" />
 
 ## Yol 2: Şahıs şirketi ile %0 gelir vergisi
 
@@ -129,12 +129,13 @@ Apple ve Google, Türk kullanıcıdan aldıkları KDV'yi kendileri öder; bu sen
 | %0 vergi istiyorsun, Türkiye pazarı önemsiz | Yol 2 + Türkiye'yi çıkar |
 | Türkiye'de çok kullanıcın var, risk istemiyorsun | Yol 1 |
 
-Örnek: 3.000.000 TL kazançta Yol 1'de vergi 450.000 TL, Yol 2'de sıfır. Karşılığında mali müşavir ve YMM ücreti ödersin.
+Kendi gelirinle iki yolun ne bıraktığını ve kesişim noktasını [hesaplayıcıda](#hesaplayici) görürsün.
 
 ## Sonraki adımlar
 
 - [Hizmet İhracatı Rehberi](/hizmet-ihracati/)
-- [Hizmet İhracatı İstisnası ve YMM Tasdiki](/hizmet-ihracati-istisnasi/)
+- [Mük. 20/B istisnası](/20b-istisnasi/)
+- [Hizmet ihracatı kazanç indirimi ve YMM tasdiki](/hizmet-ihracati-istisnasi/)
 - [Yurtdışından Ödeme Alma](/yurtdisindan-odeme-alma/)
 
 ---
