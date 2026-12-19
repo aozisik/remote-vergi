@@ -30,7 +30,7 @@ const { mixed = false } = Astro.props;
         exemptionPct: 80
       },
       2026: {
-        currencyDefaults: { EUR: '53', USD: '35', GBP: '60' },
+        currencyDefaults: { EUR: '55', USD: '51', GBP: '65' },
         accountingCost: '5000',
         bagkurPremium: '11808',
         ymmCost: '40000',
@@ -59,7 +59,7 @@ const { mixed = false } = Astro.props;
     form: (() => {
       const YEAR_DEFAULTS = {
         2025: { rates: { EUR: '45', USD: '40', GBP: '52' }, acc: '3800', bag: '9037', ymm: '0' },
-        2026: { rates: { EUR: '53', USD: '35', GBP: '60' }, acc: '5000', bag: '11808', ymm: '40000' }
+        2026: { rates: { EUR: '55', USD: '51', GBP: '65' }, acc: '5000', bag: '11808', ymm: '40000' }
       };
       const buildDefaults = (taxYear, currency) => {
         const y = YEAR_DEFAULTS[taxYear] || YEAR_DEFAULTS[2026];
@@ -343,9 +343,9 @@ const { mixed = false } = Astro.props;
         const total = this.pieTotal || 1;
         return [
           { label: 'Net gelir', value: this.pieNet, color: 'oklch(0.5 0.11 160)' },
-          { label: 'Vergi', value: this.pieVergi, color: 'oklch(0.52 0.19 26)' },
+          { label: 'Vergi', value: this.pieVergi, color: 'oklch(0.55 0.215 27)' },
           { label: 'Bağ-Kur', value: this.pieSigorta, color: 'oklch(0.72 0.14 70)' },
-          { label: 'Muhasebe', value: this.pieMuhasebe, color: 'oklch(0.52 0.014 25)' }
+          { label: 'Muhasebe', value: this.pieMuhasebe, color: 'oklch(0.52 0.014 262)' }
         ].map(s => ({
           ...s,
           amount: this.formatTL(s.value),

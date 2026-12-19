@@ -1,0 +1,447 @@
+---
+// One calculator, three modes: 20/B (mük. 20/B stopaj yolu), şahıs şirketi
+// (hizmet ihracatı indirimi) and a side-by-side comparison with a chart.
+// Drop it on any page with the mode that page needs; the tabs let the reader
+// switch. The math lives in src/scripts/scenarios.ts.
+
+interface Props {
+  mode?: '20b' | 'sahis' | 'karsilastir';
+  id?: string;
+}
+
+const { mode = 'karsilastir', id = 'hesaplayici' } = Astro.props;
+
+const modes = [
+  { id: '20b', label: '20/B' },
+  { id: 'sahis', label: 'Şahıs şirketi' },
+  { id: 'karsilastir', label: 'Karşılaştır' },
+];
+---
+
+<section
+  class="hs not-prose my-10 overflow-hidden rounded-3xl border border-slate-200 bg-white"
+  data-hesaplayici
+  data-mode={mode}
+  id={id}
+>
+  <header class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 px-5 py-4 md:px-7">
+    <h3 class="text-[19px] font-bold tracking-[-0.01em] text-slate-900" data-hs-title></h3>
+    <div class="hs-tabs" role="group" aria-label="Hesaplama modu">
+      {
+        modes.map((m) => (
+          <button type="button" data-hs-tab={m.id} aria-pressed={m.id === mode ? 'true' : 'false'}>
+            {m.label}
+          </button>
+        ))
+      }
+    </div>
+  </header>
+
+  <div class="p-5 md:p-7">
+    <!-- Inputs: a compact row, so results get the full width below -->
+    <div class="hs-inputs">
+      <label class="field">
+        <span class="field-label">Aylık gelir</span>
+        <span class="field-input">
+          <button type="button" class="prefix hs-currency" data-hs-currency aria-label="Para birimini değiştir">$</button>
+          <input type="number" inputmode="decimal" min="0" step="100" value="1500" data-hs-income />
+        </span>
+        <span class="field-help">
+          Hesabına gelen tutar. Para birimini değiştirmek için simgeye bas.
+        </span>
+      </label>
+
+      <label class="field" data-hs-rate-field>
+        <span class="field-label" data-hs-rate-label>USD / TRY kuru</span>
+        <span class="field-input">
+          <span class="prefix">₺</span>
+          <input type="number" inputmode="decimal" min="1" step="0.01" data-hs-rate />
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Aylık Bağ-Kur primi</span>
+        <span class="field-input">
+          <span class="prefix">₺</span>
+          <input type="number" inputmode="decimal" min="0" step="100" data-hs-bagkur />
+        </span>
+        <span class="field-help">2026 asgari prim. Bordroluysan 0 yaz.</span>
+      </label>
+
+      <div class="hs-inputs-company" data-hs-company-fields>
+        <label class="field">
+          <span class="field-label">Mali müşavir, aylık</span>
+          <span class="field-input">
+            <span class="prefix">₺</span>
+            <input type="number" inputmode="decimal" min="0" step="100" data-hs-accounting />
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">YMM raporu, yıllık</span>
+          <span class="field-input">
+            <span class="prefix">₺</span>
+            <input type="number" inputmode="decimal" min="0" step="1000" data-hs-ymm />
+          </span>
+          <span class="field-help">Yalnızca indirim tutarı eşiği aşarsa hesaba girer.</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="mt-7 min-w-0" aria-live="polite">
+      <div data-hs-out></div>
+    </div>
+  </div>
+
+  <!-- Comparison only: verdict, chart, what the numbers leave out -->
+  <div class="border-t border-slate-200 p-5 md:p-7" data-hs-compare hidden>
+    <p class="text-[20px] font-bold leading-snug tracking-[-0.01em] text-slate-900" data-hs-verdict></p>
+    <p class="mt-2 max-w-3xl text-[15px] leading-relaxed text-slate-700" data-hs-crossing></p>
+
+    <figure class="mt-7">
+      <figcaption class="text-[14px] font-semibold text-slate-900">
+        Yıllık gelire göre vergi ve şirket gideri
+        <span class="font-normal text-slate-600">(Bağ-Kur iki yolda da aynı, grafikte yok)</span>
+      </figcaption>
+      <div class="mt-3" data-hs-chart></div>
+    </figure>
+
+    <ul class="mt-6 max-w-3xl space-y-2 text-[14px] leading-relaxed text-slate-700">
+      <li>
+        Şahıs şirketi rakamı %100 indirimin şartları sağlanırsa geçerli. Uygulaman Türkiye'de de
+        yayındaysa GİB bu indirimi kabul etmiyor.
+      </li>
+      <li>Şahıs şirketinde defter, aylık KDV beyannamesi ve yıllık beyanname işi de var.</li>
+      <li>20/B'de gider düşülmez; şahıs şirketinde giderler kazançtan düşülür.</li>
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .hs-tabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 0.9rem;
+    background: oklch(0.955 0.005 262);
+  }
+  .hs-tabs button {
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border-radius: 0.7rem;
+    font-size: 14px;
+    font-weight: 600;
+    color: oklch(0.34 0.022 262);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+  .hs-tabs button:hover {
+    color: oklch(0.18 0.022 262);
+  }
+  .hs-tabs button[aria-pressed='true'] {
+    background: white;
+    color: oklch(0.18 0.022 262);
+    box-shadow: 0 1px 3px oklch(0.18 0.022 262 / 0.18);
+  }
+  .hs-tabs button:focus-visible {
+    outline: 2px solid oklch(0.55 0.215 27);
+    outline-offset: 2px;
+  }
+  .hs-inputs {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    align-items: start;
+  }
+  /* The two company fields join the same grid instead of nesting. */
+  .hs-inputs-company {
+    display: contents;
+  }
+  .hs-inputs-company[hidden] {
+    display: none;
+  }
+  .hs-currency {
+    cursor: pointer;
+    user-select: none;
+  }
+  .hs-rows {
+    font-variant-numeric: tabular-nums;
+  }
+  .hs-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid oklch(0.918 0.006 262);
+    font-size: 15px;
+  }
+  .hs-rows > div:last-child {
+    border-bottom: 0;
+  }
+  .hs-rows dt {
+    color: oklch(0.34 0.022 262);
+  }
+  .hs-rows dd {
+    font-weight: 600;
+    color: oklch(0.18 0.022 262);
+    white-space: nowrap;
+  }
+  .hs-card {
+    border-radius: 1.25rem;
+    border: 1px solid oklch(0.918 0.006 262);
+    padding: 1.1rem 1.25rem;
+  }
+  .hs-card[data-winner] {
+    border-color: oklch(0.5 0.11 160);
+    background: oklch(0.97 0.02 160);
+  }
+  .hs-net {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: oklch(0.18 0.022 262);
+  }
+  .hs-warn {
+    border-radius: 1rem;
+    border: 1px solid oklch(0.85 0.1 80);
+    background: oklch(0.97 0.04 85);
+    padding: 0.85rem 1rem;
+    font-size: 14px;
+    line-height: 1.55;
+    color: oklch(0.3 0.05 60);
+  }
+  .hs-chart-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: inherit;
+  }
+</style>
+
+<script>
+  import {
+    DEFAULTS,
+    LIMIT_20B,
+    crossings,
+    outcome20b,
+    outcomeSahis,
+    routeCost,
+    type Outcome,
+  } from '../scripts/scenarios';
+
+  type Mode = '20b' | 'sahis' | 'karsilastir';
+  type Currency = 'USD' | 'EUR' | 'GBP' | 'TRY';
+
+  const SYMBOL: Record<Currency, string> = { USD: '$', EUR: '€', GBP: '£', TRY: '₺' };
+  const ORDER: Currency[] = ['USD', 'EUR', 'GBP', 'TRY'];
+  const TITLES: Record<Mode, string> = {
+    '20b': '20/B hesaplayıcı',
+    sahis: 'Şahıs şirketi hesaplayıcı',
+    karsilastir: '20/B mi, şahıs şirketi mi?',
+  };
+  const RED = 'oklch(0.55 0.215 27)';
+  const INK = 'oklch(0.18 0.022 262)';
+
+  const nf = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
+  const tl = (n: number) => `${nf.format(Math.round(n))} ₺`;
+  const minus = (n: number) => (n > 0 ? `−${tl(n)}` : tl(0));
+  const short = (n: number) =>
+    n === 0
+      ? '0 ₺'
+      : n >= 1_000_000
+      ? `${new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(n / 1_000_000)} mn ₺`
+      : `${nf.format(n / 1_000)} bin ₺`;
+
+  const rows = (o: Outcome, kind: '20b' | 'sahis') => {
+    const list: [string, string][] = [['Yıllık gelir', tl(o.gross)]];
+    if (kind === '20b') {
+      list.push([o.overLimit ? 'Gelir vergisi (normal tarife)' : 'Stopaj (%15)', minus(o.incomeTax)]);
+    } else {
+      list.push(['Gelir vergisi (%100 indirimle)', minus(o.incomeTax)]);
+      list.push(['Mali müşavir', minus(o.accounting)]);
+      list.push(['Damga vergisi', minus(o.stamp)]);
+      if (o.ymm > 0) list.push(['YMM raporu', minus(o.ymm)]);
+    }
+    list.push(['Bağ-Kur', minus(o.bagkur)]);
+    return `<dl class="hs-rows mt-4">${list
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+      .join('')}</dl>`;
+  };
+
+  const card = (name: string, o: Outcome, kind: '20b' | 'sahis', winner: boolean) => `
+    <div class="hs-card" ${winner ? 'data-winner' : ''}>
+      <p class="text-[14px] font-semibold text-slate-700">${name}${
+        winner ? ' <span class="text-gain-800">· daha çok bırakıyor</span>' : ''
+      }</p>
+      <p class="hs-net mt-1">${tl(o.net)}</p>
+      <p class="mt-1 text-[14px] text-slate-600">yıllık net, ayda ${tl(o.net / 12)}</p>
+      ${rows(o, kind)}
+    </div>`;
+
+  const limitWarning = `<p class="hs-warn mt-4">Yıllık gelir ${tl(LIMIT_20B)} sınırını aşıyor: 20/B bu yıl uygulanmaz, kazancın tamamı normal tarifeyle beyan edilir. Buradaki 20/B rakamı gider düşülmeden hesaplanan üst sınırdır.</p>`;
+
+  const chart = (base: { bagkurMonthly: number; accountingMonthly: number; ymmCost: number }, gross: number, cross: number[]) => {
+    const W = 720;
+    const H = 300;
+    const L = 64;
+    const R = 20;
+    const T = 16;
+    const B = 40;
+    const xMax = Math.min(
+      Math.max(1_200_000, gross * 1.6, (cross[0] ?? 0) * 2.2),
+      Math.max(LIMIT_20B, gross * 1.2),
+    );
+    const N = 160;
+    const pts = Array.from({ length: N + 1 }, (_, i) => {
+      const g = (xMax * i) / N;
+      const input = { ...base, gross: g };
+      return { g, a: routeCost(outcome20b(input)), b: routeCost(outcomeSahis(input)) };
+    });
+    const yMax = Math.max(...pts.map((p) => Math.max(p.a, p.b))) * 1.08 || 1;
+    const x = (g: number) => L + ((W - L - R) * g) / xMax;
+    const y = (v: number) => H - B - ((H - T - B) * v) / yMax;
+    const path = (key: 'a' | 'b') =>
+      pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.g).toFixed(1)} ${y(p[key]).toFixed(1)}`).join(' ');
+
+    const grid = [0, 0.25, 0.5, 0.75, 1]
+      .map((f) => {
+        const v = yMax * f;
+        return `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="oklch(0.918 0.006 262)" />
+          <text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="oklch(0.43 0.02 262)">${short(v)}</text>`;
+      })
+      .join('');
+    const ticks = [0.25, 0.5, 0.75, 1]
+      .map((f) => {
+        const g = xMax * f;
+        return `<text x="${x(g)}" y="${H - B + 18}" text-anchor="${f === 1 ? 'end' : 'middle'}" font-size="12" fill="oklch(0.43 0.02 262)">${short(g)}</text>`;
+      })
+      .join('');
+
+    const here = { ...base, gross: Math.min(gross, xMax) };
+    const hereA = routeCost(outcome20b(here));
+    const hereB = routeCost(outcomeSahis(here));
+    const marker =
+      gross > 0
+        ? `<line x1="${x(here.gross)}" x2="${x(here.gross)}" y1="${T}" y2="${H - B}" stroke="oklch(0.53 0.018 262)" stroke-dasharray="4 4" />
+           <circle cx="${x(here.gross)}" cy="${y(hereA)}" r="5" fill="${RED}" />
+           <circle cx="${x(here.gross)}" cy="${y(hereB)}" r="5" fill="${INK}" />
+           <text x="${x(here.gross) + (x(here.gross) > W * 0.7 ? -8 : 8)}" y="${T + 12}" text-anchor="${x(here.gross) > W * 0.7 ? 'end' : 'start'}" font-size="12" font-weight="600" fill="oklch(0.34 0.022 262)">Senin gelirin</text>`
+        : '';
+    const crossMarks = cross
+      .filter((c) => c <= xMax)
+      .map((c) => {
+        const v = routeCost(outcomeSahis({ ...base, gross: c }));
+        return `<circle cx="${x(c)}" cy="${y(v)}" r="6" fill="white" stroke="${INK}" stroke-width="2" />
+          <text x="${x(c)}" y="${y(v) - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="${INK}">Kesişim: ${short(c)}</text>`;
+      })
+      .join('');
+    const last = pts[pts.length - 1];
+    const labelGap = Math.abs(y(last.a) - y(last.b)) < 16;
+
+    return `<svg class="hs-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Yıllık gelir arttıkça 20/B yolunun maliyeti gelirle birlikte artar, şahıs şirketinin maliyeti sabit kalır.">
+      ${grid}${ticks}
+      <text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle" font-size="12" fill="oklch(0.43 0.02 262)">Yıllık gelir</text>
+      <path d="${path('a')}" fill="none" stroke="${RED}" stroke-width="3" stroke-linejoin="round" />
+      <path d="${path('b')}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round" />
+      <text x="${W - R - 4}" y="${y(last.a) - 8}" text-anchor="end" font-size="13" font-weight="700" fill="${RED}">20/B</text>
+      <text x="${W - R - 4}" y="${y(last.b) + (labelGap ? 20 : -8)}" text-anchor="end" font-size="13" font-weight="700" fill="${INK}">Şahıs şirketi</text>
+      ${marker}${crossMarks}
+    </svg>`;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-hesaplayici]').forEach((root) => {
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const income = q<HTMLInputElement>('[data-hs-income]');
+    const rate = q<HTMLInputElement>('[data-hs-rate]');
+    const rateField = q('[data-hs-rate-field]');
+    const rateLabel = q('[data-hs-rate-label]');
+    const bagkur = q<HTMLInputElement>('[data-hs-bagkur]');
+    const accounting = q<HTMLInputElement>('[data-hs-accounting]');
+    const ymm = q<HTMLInputElement>('[data-hs-ymm]');
+    const companyFields = q('[data-hs-company-fields]');
+    const out = q('[data-hs-out]');
+    const compare = q('[data-hs-compare]');
+    const verdict = q('[data-hs-verdict]');
+    const crossing = q('[data-hs-crossing]');
+    const chartBox = q('[data-hs-chart]');
+    const title = q('[data-hs-title]');
+    const currencyBtn = q<HTMLButtonElement>('[data-hs-currency]');
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-hs-tab]');
+
+    let mode = (root.dataset.mode as Mode) ?? 'karsilastir';
+    let currency: Currency = 'USD';
+
+    rate.value = DEFAULTS.rates.USD;
+    bagkur.value = String(DEFAULTS.bagkurMonthly);
+    accounting.value = String(DEFAULTS.accountingMonthly);
+    ymm.value = String(DEFAULTS.ymmCost);
+
+    const render = () => {
+      const fx = currency === 'TRY' ? 1 : Number(rate.value) || 0;
+      const gross = (Number(income.value) || 0) * fx * 12;
+      const base = {
+        bagkurMonthly: Number(bagkur.value) || 0,
+        accountingMonthly: Number(accounting.value) || 0,
+        ymmCost: Number(ymm.value) || 0,
+      };
+      const a = outcome20b({ ...base, gross });
+      const b = outcomeSahis({ ...base, gross });
+
+      title.textContent = TITLES[mode];
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.hsTab === mode)));
+      companyFields.hidden = mode === '20b';
+      compare.hidden = mode !== 'karsilastir';
+
+      if (mode === '20b') {
+        out.innerHTML = card('20/B (banka %15 keser)', a, '20b', false) + (a.overLimit ? limitWarning : '');
+        return;
+      }
+      if (mode === 'sahis') {
+        out.innerHTML = card('Şahıs şirketi (%100 indirim)', b, 'sahis', false);
+        return;
+      }
+
+      const diff = b.net - a.net;
+      out.innerHTML =
+        `<div class="grid gap-4 sm:grid-cols-2">${card('20/B', a, '20b', diff < 0)}${card('Şahıs şirketi', b, 'sahis', diff > 0)}</div>` +
+        (a.overLimit ? limitWarning : '');
+
+      verdict.textContent =
+        gross === 0
+          ? 'Gelirini gir, iki yolu yan yana gör.'
+          : diff === 0
+            ? 'Bu gelirde iki yol aynı tutarı bırakıyor.'
+            : `Bu gelirde ${diff > 0 ? 'şahıs şirketi' : '20/B'} yılda ${tl(Math.abs(diff))} daha fazla bırakıyor.`;
+
+      const cross = crossings(base, LIMIT_20B);
+      crossing.textContent =
+        cross.length === 1
+          ? `Bu giderlerle kesişim yıllık yaklaşık ${tl(cross[0])} (ayda ${tl(cross[0] / 12)}): altında 20/B, üstünde şahıs şirketi daha çok bırakır.`
+          : cross.length === 0
+            ? `Bu giderlerle ${tl(LIMIT_20B)} sınırına kadar hep ${diff >= 0 ? 'şahıs şirketi' : '20/B'} önde.`
+            : `Bu giderlerle önde olan yol ${cross.map((c) => tl(c)).join(' ve ')} gelirlerinde değişiyor; grafikte kesişimlere bak.`;
+      chartBox.innerHTML = chart(base, gross, cross);
+    };
+
+    tabs.forEach((t) =>
+      t.addEventListener('click', () => {
+        mode = t.dataset.hsTab as Mode;
+        (window as any).plausible?.('Calculator Mode', { props: { mode } });
+        render();
+      }),
+    );
+    currencyBtn.addEventListener('click', () => {
+      currency = ORDER[(ORDER.indexOf(currency) + 1) % ORDER.length];
+      currencyBtn.textContent = SYMBOL[currency];
+      rateField.hidden = currency === 'TRY';
+      if (currency !== 'TRY') {
+        rateLabel.textContent = `${currency} / TRY kuru`;
+        rate.value = DEFAULTS.rates[currency];
+      }
+      render();
+    });
+    [income, rate, bagkur, accounting, ymm].forEach((el) => el.addEventListener('input', render));
+    render();
+  });
+</script>

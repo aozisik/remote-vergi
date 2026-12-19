@@ -1,0 +1,92 @@
+---
+title: "Mük. 20/B İstisnası 2026: Mobil Uygulama ve Sosyal İçerik Kazancı"
+description: "GVK mükerrer 20/B istisnası: kimler yararlanır, istisna belgesi ve banka hesabı nasıl açılır, %15 stopaj, 2026 yıllık sınırı ve istisnayı kaybettiren durumlar."
+dateModified: "2026-12-19"
+topic: istisna
+navTitle: "Mük. 20/B istisnası"
+blurb: "Mobil uygulama ve sosyal içerik geliri için %15 stopaj"
+order: 3
+personas: [mobil, oyun]
+summary:
+  - "Mobil uygulama ve sosyal içerik gelirini bankadaki tek bir hesapta toplarsın; banka %15 keser, başka gelir vergisi çıkmaz."
+  - "2026 yıllık sınırı 5.300.000 ₺. Aşarsan o yılın kazancının tamamını beyan edersin."
+  - "Yaş ya da yıl sınırı yok. Yalnızca gerçek kişiler yararlanır."
+sources:
+  - label: "Gelir Vergisi Kanunu mük. 20/B"
+    url: "https://www.mevzuat.gov.tr/mevzuatmetin/1.4.193.pdf"
+  - label: "318 Seri No'lu Gelir Vergisi Genel Tebliği (RG 12.01.2022)"
+    url: "https://resmigazete.gov.tr/eskiler/2022/01/20220112-4.htm"
+  - label: "2026 başvuru ve banka bildirimi (Muhasebe News, 21.04.2026)"
+    url: "https://www.muhasebenews.com/sosyal-icerik-ureticileri-ve-mobil-uygulama-gelistiricileri-icin-2026-vergi-istisnasi-basvuru-sureci-ve-banka-bildirimi-uygulamasi/"
+  - label: "Sosyal içerik üreticiliğinde KDV uygulaması (Alomaliye, 02.10.2026)"
+    url: "https://www.alomaliye.com/2026/10/02/sosyal-icerik-ureticiliginde-kdv-uygulamasi/"
+faq:
+  - question: "20/B istisnası nedir?"
+    answer: "Mobil uygulama ve sosyal içerik gelirini Türkiye'deki bir banka hesabında toplayanlar için gelir vergisi istisnası. Banka gelen tutardan %15 keser, sınır içinde kalırsan yıllık beyanname vermezsin."
+  - question: "20/B için şirket kurmam gerekir mi?"
+    answer: "Hayır. Vergi dairesinden istisna belgesi alıp bir banka hesabı tanımlaman yeter. Limited ve anonim şirketler bu istisnadan yararlanamaz."
+  - question: "Maaşlı çalışıyorum, 20/B'den yararlanabilir miyim?"
+    answer: "Evet. Başka kazancının olması istisnaya engel değil."
+---
+
+import Hesaplayici from '../../components/Hesaplayici.astro';
+
+# Mük. 20/B İstisnası: Mobil Uygulama ve Sosyal İçerik Kazancı
+
+Gelir Vergisi Kanunu'nun mükerrer 20/B maddesi, mobil uygulama ve sosyal içerik gelirini şirket kurmadan vergilendirmeni sağlar. Geliri bankadaki tek bir hesapta toplarsın, banka gelen tutardan **<Fact name="uygulamaOzelHesapStopaji" />** <Terim id="stopaj">stopaj</Terim> keser. Yıllık kazancın **<Fact name="uygulamaOzelHesapLimiti" />** sınırını aşmazsa bu son vergidir, yıllık beyanname vermezsin.
+
+## Eline ne geçer
+
+Aylık gelirini gir. "Karşılaştır" sekmesi aynı geliri şahıs şirketi yoluyla yan yana gösterir.
+
+<Hesaplayici mode="20b" />
+
+## Kim yararlanır
+
+- **Mobil uygulama geliştiriciler:** App Store, Google Play gibi mağazalarda uygulama yayınlayan gerçek kişiler.
+- **Sosyal içerik üreticileri:** YouTube, Instagram, TikTok gibi sosyal ağlarda içerik üretip gelir elde eden gerçek kişiler.
+
+Limited ve anonim şirketler yararlanamaz. Maaşının, şahıs şirketinin ya da başka bir kazancının olması engel değil; o gelirler kendi kurallarıyla vergilenir.
+
+## Hangi gelirler girer
+
+| Kapsamda | Kapsam dışı |
+| --- | --- |
+| Ücretli uygulama satışı, uygulama içi satın alma, abonelik | Bir şirkete doğrudan yazdığın ya da sattığın yazılım |
+| Uygulama içi reklam (AdMob vb.) ve sponsorluk | Masaüstü oyun ve uygulama geliri (Steam, itch.io) |
+| Sosyal ağlardan reklam payı, sponsorluk, bağış, abonelik | SaaS ve kendi web sitenden gelen reklam geliri |
+
+Kapsam dışındaki gelirler için [şahıs şirketi](/sahis-sirketi/) ve [hizmet ihracatı kazanç indirimi](/hizmet-ihracati-istisnasi/) yoluna bakarsın.
+
+## Nasıl yararlanılır
+
+1. İkametgâhının bağlı olduğu vergi dairesinden **istisna belgesi** al. Dijital Vergi Dairesi'nden de başvurabilirsin.
+2. Türkiye'deki bir bankada hesap aç ya da belgeyi bankaya götürüp mevcut bir hesabını tanımlat. Hesap yalnızca bu gelirler için kullanılır.
+3. Banka, şube ve IBAN bilgisini **1 ay içinde** vergi dairesine bildir.
+4. Mağazalarda ve reklam ağlarında ödeme hesabını bu IBAN yap.
+
+İstisna, hesabın açıldığı ya da belgenin bankaya verildiği tarihten itibaren işler. Yalnızca bu geliri olanlar defter tutmaz, fatura kesmez; bu gelir KDV'den de istisnadır.
+
+## Sınırlar
+
+| | |
+| --- | --- |
+| Stopaj | Hesaba gelen tutarın <Fact name="uygulamaOzelHesapStopaji" />'i. Gider düşülmez. |
+| Yıllık kazanç sınırı | <Fact name="uygulamaOzelHesapLimiti" /> (2026). Her yıl gelir vergisi tarifesiyle birlikte artar. |
+| Süre | Yok. Şartları sağladığın her yıl yararlanırsın. |
+| Yaş | Yok. |
+
+## Ne zaman kaybedilir
+
+- **Sınırı aşarsan** o yılın kazancının tamamını yıllık beyannameyle beyan edersin, yalnızca aşan kısmı değil. Bankanın kestiği stopaj hesaplanan vergiden düşülür. Sonraki yıl sınırın altında kalırsan istisna devam eder.
+- **Gelirin bir kısmı başka hesaba giderse** (Wise, Payoneer, başka bir banka hesabı) şart bozulur. Eksik kalan vergi cezası ve faiziyle istenir.
+
+<Terim id="bagkur">Bağ-Kur</Terim> ayrı bir konu: uygulamada SGK genellikle kayıt açıyor. 2026 asgari prim <Fact name="bagkurAsgariAylik" />/ay.
+
+## 20/B mi, şahıs şirketi mi
+
+Şahıs şirketi kurup mağazaya fatura kesersen hizmet ihracatı indirimiyle gelir vergisi %0 olur, ama defter, beyanname ve mali müşavir yükü gelir. Yukarıdaki hesaplayıcının [Karşılaştır](#hesaplayici) sekmesi iki yolu kendi gelirinle yan yana gösterir. Mağazaya fatura ve Türkiye kullanıcısı riski: [App Store ve Google Play vergisi](/app-store-play-store-vergi/).
+
+---
+
+*Bu içerik bilgilendirme amaçlıdır, mali danışmanlık yerine geçmez. Kararını mali müşavirinle ver.*

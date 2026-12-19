@@ -12,7 +12,7 @@ const rehberler = defineCollection({
     description: z.string(),
     // Last date the guide was checked against current legislation.
     dateModified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-    topic: z.enum(['baslangic', 'sirket', 'fatura', 'platform', 'kariyer']),
+    topic: z.enum(['baslangic', 'istisna', 'sirket', 'fatura', 'platform', 'kariyer']),
     // Short label used in menus, hubs and related-guide lists.
     navTitle: z.string(),
     blurb: z.string(),

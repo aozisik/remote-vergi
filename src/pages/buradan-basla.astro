@@ -1,0 +1,423 @@
+---
+// "Buradan başla": a question-by-question router. Every step and every result
+// is rendered at build time; the script only shows one at a time, keeps the
+// trail of answers and puts the result in the URL hash so it can be shared.
+import Layout from '../layouts/Layout.astro';
+import { formatFact } from '../data/facts';
+
+interface Option {
+  label: string;
+  hint?: string;
+  next: string;
+}
+interface Question {
+  id: string;
+  title: string;
+  help?: string;
+  options: Option[];
+}
+interface Result {
+  id: string;
+  verdict: string;
+  body: string;
+  note?: string;
+  steps: { href: string; title: string; blurb: string }[];
+}
+
+const stopaj = formatFact('uygulamaOzelHesapStopaji');
+const limit = formatFact('uygulamaOzelHesapLimiti');
+const indirim = formatFact('hizmetIhracatiIndirimi');
+const genc = formatFact('gencGirisimciIstisnasi');
+
+const questions: Question[] = [
+  {
+    id: 'gelir',
+    title: 'Yurt dışından gelirin nereden geliyor?',
+    help: 'Birden fazlası varsa en büyüğünü seç.',
+    options: [
+      { label: 'Yabancı bir şirkete çalışıyorum', hint: 'Tek ya da birkaç müşteri, aylık ödeme', next: 'sozlesme' },
+      { label: 'Platformlardan iş alıyorum', hint: 'Upwork, Fiverr, Toptal', next: 'is-platform' },
+      { label: 'Mobil uygulamam var', hint: 'App Store, Google Play, AdMob', next: 'mobil-limit' },
+      { label: 'Oyun satıyorum', hint: 'Steam, itch.io, konsol, mobil', next: 'oyun' },
+      { label: 'SaaS ya da dijital ürün satıyorum', hint: 'Paddle, Lemon Squeezy, Stripe', next: 'r-saas' },
+      { label: 'Sosyal medyadan kazanıyorum', hint: 'YouTube, Instagram, TikTok', next: 'r-sosyal' },
+      { label: 'Henüz gelirim yok, iş arıyorum', next: 'r-is-ariyor' },
+    ],
+  },
+  {
+    id: 'sozlesme',
+    title: 'Paranı nasıl alıyorsun?',
+    options: [
+      { label: 'Fatura kesiyorum ya da keseceğim', hint: 'Sözleşmeli (contractor)', next: 'is' },
+      { label: 'Bordroluyum', hint: 'Deel, Remote gibi bir aracı maaş yatırıyor', next: 'r-bordro' },
+      { label: 'Emin değilim', next: 'r-sozlesme-belirsiz' },
+    ],
+  },
+  {
+    id: 'is',
+    title: 'Ne iş yapıyorsun?',
+    help: '%100 kazanç indirimi yalnızca kanunda sayılan hizmetlerde var.',
+    options: [
+      { label: 'Yazılım, tasarım, mühendislik, mimarlık', hint: 'Veri işleme ve analizi de buraya girer', next: 'sirket' },
+      { label: 'Çeviri, danışmanlık, koçluk ya da başka bir iş', next: 'r-liste-disi' },
+    ],
+  },
+  {
+    id: 'is-platform',
+    title: 'Ne iş yapıyorsun?',
+    help: '%100 kazanç indirimi yalnızca kanunda sayılan hizmetlerde var.',
+    options: [
+      { label: 'Yazılım, tasarım, mühendislik, mimarlık', hint: 'Veri işleme ve analizi de buraya girer', next: 'r-platform' },
+      { label: 'Çeviri, danışmanlık, koçluk ya da başka bir iş', next: 'r-liste-disi' },
+    ],
+  },
+  {
+    id: 'sirket',
+    title: 'Şirketin ya da serbest meslek kaydın var mı?',
+    options: [
+      { label: 'Henüz yok', next: 'r-contractor-kur' },
+      { label: 'Var', next: 'r-contractor-var' },
+    ],
+  },
+  {
+    id: 'mobil-limit',
+    title: `Uygulamadan yıllık kazancın ${limit} altında mı?`,
+    help: 'Mağaza komisyonu düştükten sonra hesabına gelen tutar.',
+    options: [
+      { label: 'Evet, altında', next: 'r-mobil-20b' },
+      { label: 'Hayır, üstünde', next: 'r-mobil-sirket' },
+    ],
+  },
+  {
+    id: 'oyun',
+    title: 'Oyunun nerede satılıyor?',
+    options: [
+      { label: 'Yalnızca mobil mağazalarda', hint: 'App Store, Google Play', next: 'mobil-limit' },
+      { label: 'Steam, itch.io, konsol ya da yayıncı', hint: 'Mobil de olsa bunu seç', next: 'r-oyun' },
+    ],
+  },
+];
+
+const bagkur = formatFact('bagkurAsgariAylik');
+const kurYoksa = { href: '/sahis-sirketi-nasil-kurulur/', title: 'Şirketin yoksa: şahıs şirketini kur', blurb: 'Mali müşavir, vergi dairesi, banka: adım adım' };
+const kur = { href: '/sahis-sirketi-nasil-kurulur/', title: 'Şahıs şirketini kur', blurb: 'Mali müşavir, vergi dairesi, banka: adım adım' };
+const fatura = { href: '/302-11-1-a-fatura-ornegi/', title: 'Faturanı kes', blurb: 'e-Arşiv\'de hangi alana ne yazılır' };
+const odeme = { href: '/yurtdisindan-odeme-alma/', title: 'Parayı Türkiye\'ye getir', blurb: 'Wise, Payoneer ve banka süreci' };
+const hesapla = { href: '/#hesapla', title: 'Eline ne kalacağını hesapla', blurb: 'Bağ-Kur ve mali müşavir sonrası net kazanç' };
+
+const results: Result[] = [
+  {
+    id: 'r-contractor-kur',
+    verdict: `Şahıs şirketi aç, kazancına ${indirim} indirim uygula`,
+    body: 'Müşterine fatura kesmek için vergi kaydın olmalı. İşin kanundaki listede olduğu için şartları sağlarsan bu kazanca gelir vergisi çıkmaz. Asıl giderin Bağ-Kur ve mali müşavir olur.',
+    steps: [kur, fatura, odeme, hesapla],
+  },
+  {
+    id: 'r-contractor-var',
+    verdict: `Kaydın hazır: ${indirim} indirimin şartlarını tut`,
+    body: 'İndirim için fatura yurt dışındaki müşteriye kesilmeli ve kazancın tamamı beyanname tarihine kadar Türkiye\'deki hesabına gelmeli.',
+    steps: [
+      fatura,
+      odeme,
+      { href: '/hizmet-ihracati-istisnasi/', title: 'İndirimin şartlarını ve YMM eşiğini kontrol et', blurb: 'Hangi tutardan sonra YMM raporu gerekir' },
+      { href: '/vergi-takvimi/', title: 'Son tarihleri takvimine ekle', blurb: 'KDV, geçici vergi, yıllık beyanname' },
+    ],
+  },
+  {
+    id: 'r-liste-disi',
+    verdict: 'Şirket gerekir, %100 indirim bu iş için yok',
+    body: 'Faturana KDV eklenmez, ama kazancın normal gelir vergisi tarifesiyle vergilenir. Sözleşmende iş "consulting" diye geçiyor ama aslında yazılım ya da tasarım yapıyorsan sözleşmeyi ve faturayı buna göre yaz.',
+    note: `29 yaşından küçüksen ve ilk kez mükellef oluyorsan 3 yıl boyunca yıllık ${genc} kazancın vergiden muaf.`,
+    steps: [
+      { href: '/hizmet-ihracati/', title: 'Hangi hizmetler listede, bak', blurb: 'Kapsamdaki işlerin tam listesi' },
+      { href: '/sahis-sirketi-vergi-hesaplama/', title: 'Vergini hesapla', blurb: 'Dilimlere göre gelir vergisi' },
+      { href: '/genc-girisimci-istisnasi/', title: '29 yaşından küçüksen: genç girişimci istisnası', blurb: 'Şartlar ve 3 yıllık süre' },
+      kur,
+    ],
+  },
+  {
+    id: 'r-bordro',
+    verdict: 'Şirket açmana gerek yok',
+    body: 'Bordroluysan gelirin ücrettir, vergin ve sigortan maaşından kesilir. Hizmet ihracatı indirimi uygulanmaz. Sözleşmeli çalışmaya geçersen net kazancın değişir.',
+    steps: [
+      { href: '/yurtdisina-remote-calismak/', title: 'Bordro ile sözleşmeli çalışmayı karşılaştır', blurb: 'Vergi, sigorta ve net kazanç farkı' },
+      hesapla,
+    ],
+  },
+  {
+    id: 'r-sozlesme-belirsiz',
+    verdict: 'Önce sözleşme tipini öğren',
+    body: 'Sözleşmende "employee" ya da "employment" geçiyorsa bordrolusun. "Contractor", "independent contractor" ya da "service agreement" geçiyorsa fatura kesmen beklenir. Vergi tarafı buna göre tamamen değişir.',
+    steps: [
+      { href: '/yurtdisina-remote-calismak/', title: 'İki sözleşme tipinin farkını oku', blurb: 'Hangisinde ne ödersin' },
+    ],
+  },
+  {
+    id: 'r-platform',
+    verdict: 'Şahıs şirketi ya da serbest meslek kaydı gerekir',
+    body: 'Platform senin müşterin değil, ödeme aracın. Faturayı sözleşmedeki yurt dışı müşteriye kesersin. İşin kanundaki listede olduğu için şartları sağlarsan %100 kazanç indirimi geçerli.',
+    steps: [
+      { href: '/upwork-vergi/', title: 'Platform gelirinde faturayı kime kesersin', blurb: 'Tutar, komisyon ve kur' },
+      kur,
+      odeme,
+    ],
+  },
+  {
+    id: 'r-mobil-20b',
+    verdict: 'Şirket açmadan ilerleyebilirsin: mük. 20/B',
+    body: `Vergi dairesinden istisna belgesi alır, geliri bankadaki tek bir hesapta toplarsın. Banka ${stopaj} keser, başka gelir vergisi çıkmaz. Defter, fatura ve beyanname yok. Bağ-Kur ayrı: SGK genellikle kayıt açıyor, 2026 asgari prim ${bagkur}/ay.`,
+    note: '%15 yerine %0 gelir vergisi istersen şahıs şirketi yolu da var; defter ve mali müşavir yüküyle birlikte gelir.',
+    steps: [
+      { href: '/20b-istisnasi/', title: '20/B şartlarını oku', blurb: 'Belge, banka hesabı, kaybettiren durumlar' },
+      { href: '/app-store-play-store-vergi/#hesaplayici', title: 'İki yolu kendi rakamınla karşılaştır', blurb: '%15 stopaj ile şahıs şirketi yan yana' },
+    ],
+  },
+  {
+    id: 'r-mobil-sirket',
+    verdict: 'Bu kazançta şahıs şirketi yolu',
+    body: `Yıllık kazanç ${limit} sınırını aşarsa 20/B o yıl uygulanmaz. Şahıs şirketi kurup mağazaya aylık fatura kesersin; hizmet ihracatı indirimiyle gelir vergisi %0 olabilir. Uygulaman Türkiye'de de yayındaysa GİB bu indirimi kabul etmiyor.`,
+    steps: [
+      { href: '/app-store-play-store-vergi/', title: 'Mağazaya fatura ve Türkiye kullanıcısı riski', blurb: 'Kime kesilir, risk nasıl azalır' },
+      kur,
+      fatura,
+    ],
+  },
+  {
+    id: 'r-oyun',
+    verdict: 'Şahıs şirketi gerekir',
+    body: '20/B yalnızca mobil mağazaları kapsar; Steam, itch.io, konsol ve yayıncı geliri için fatura kesersin. Steam gelirinde %100 indirimin uygulanıp uygulanmayacağı net değil; gelirin büyükse vergi dairesinden özelge iste.',
+    steps: [
+      { href: '/oyun-gelistirici/', title: 'Oyun geliştirici yol haritası', blurb: 'Mağaza, yayıncı ve fatura sırası' },
+      kurYoksa,
+      odeme,
+    ],
+  },
+  {
+    id: 'r-saas',
+    verdict: 'Şahıs şirketi gerekir',
+    body: 'SaaS ve dijital ürün geliri 20/B\'ye girmez. Paddle ya da Lemon Squeezy gibi bir aracıyla satıyorsan faturayı son kullanıcıya değil aracının yurt dışı şirketine kesersin.',
+    steps: [
+      { href: '/merchant-of-record-vergi/', title: 'Aracı üzerinden satışta fatura ve vergi', blurb: 'Paddle, Lemon Squeezy, Türkiye satışı riski' },
+      kurYoksa,
+      hesapla,
+    ],
+  },
+  {
+    id: 'r-sosyal',
+    verdict: 'Şirket açmadan ilerleyebilirsin: mük. 20/B',
+    body: `Reklam payı, sponsorluk, bağış ve abonelik gelirini bankadaki tek bir hesapta toplarsın, banka ${stopaj} keser. Yıllık sınır ${limit}. Bağ-Kur ayrı: SGK genellikle kayıt açıyor, 2026 asgari prim ${bagkur}/ay.`,
+    steps: [{ href: '/20b-istisnasi/', title: '20/B şartlarını oku', blurb: 'Belge, banka hesabı, kaybettiren durumlar' }],
+  },
+  {
+    id: 'r-is-ariyor',
+    verdict: 'Şimdilik kayıt açma',
+    body: 'Sabit giderler kayıt açıldığı ay başlar. İlk sözleşmeyi imzalayınca, ilk faturadan önce açarsın.',
+    steps: [
+      { href: '/remote-is-bulma/', title: 'Remote iş nerede aranır', blurb: 'İlan siteleri ve başvuru' },
+      { href: '/yurtdisina-remote-calismak/', title: 'Teklif gelince neye bakarsın', blurb: 'Sözleşme tipi ve net kazanç' },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Buradan Başla: Durumuna Göre Vergi Yolun | Remote Vergi"
+  description="Birkaç soruya cevap ver; yurt dışı gelirin için şirket gerekip gerekmediğini, hangi istisnanın geçerli olduğunu ve sıradaki adımları gör."
+>
+  <div class="max-w-3xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-8" data-wizard data-pagefind-body>
+    <h1 class="text-[clamp(2rem,1.3rem+2.8vw,3rem)] font-bold leading-[1.08] tracking-[-0.025em] text-slate-900">
+      Buradan başla
+    </h1>
+    <p class="mt-3 max-w-xl text-[17px] leading-relaxed text-slate-700">
+      Birkaç soru soracağız. Sonunda şirket gerekip gerekmediğini, hangi
+      istisnanın sana uyduğunu ve sırayla ne yapacağını görürsün.
+    </p>
+
+    <noscript>
+      <p class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 text-[15px] text-slate-700">
+        Bu sayfa JavaScript ile çalışır. Aynı cevaplar için:
+        <a href="/sirket-acmali-miyim/" class="font-semibold text-brand-700 underline">şirket açmalı mıyım?</a>
+      </p>
+    </noscript>
+
+    <nav class="mt-8 min-h-[2.75rem]" aria-label="Verdiğin cevaplar" data-trail hidden>
+      <ol class="flex flex-wrap items-center gap-2" data-trail-list></ol>
+    </nav>
+
+    <div class="mt-4" aria-live="polite">
+      {
+        questions.map((q, i) => (
+          <section data-step={q.id} hidden={i !== 0} class="wz-panel">
+            <h2 tabindex="-1" class="text-[24px] md:text-[28px] font-bold leading-tight tracking-[-0.02em] text-slate-900 outline-none">
+              {q.title}
+            </h2>
+            {q.help && <p class="mt-2 text-[15px] text-slate-600">{q.help}</p>}
+            <ul class:list={['mt-6 grid gap-3', q.options.length > 3 && 'sm:grid-cols-2']}>
+              {q.options.map((o) => (
+                <li>
+                  <button
+                    type="button"
+                    data-next={o.next}
+                    data-label={o.label}
+                    class="wz-option group flex w-full min-h-[64px] items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-left hover:border-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 transition"
+                  >
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-[16px] font-semibold leading-snug text-slate-900">{o.label}</span>
+                      {o.hint && <span class="mt-0.5 block text-[14px] leading-snug text-slate-600">{o.hint}</span>}
+                    </span>
+                    <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-slate-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"></path>
+                    </svg>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+
+      {
+        results.map((r) => (
+          <section data-step={r.id} data-result hidden class="wz-panel">
+            <p class="text-[14px] font-semibold text-slate-600">Senin yolun</p>
+            <h2 tabindex="-1" class="mt-1 text-[28px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-slate-900 outline-none">
+              {r.verdict}
+            </h2>
+            <p class="mt-4 max-w-2xl font-serif text-[17px] leading-[1.7] text-slate-800">{r.body}</p>
+            {r.note && (
+              <p class="mt-4 max-w-2xl rounded-2xl bg-gain-50 border border-gain-100 px-5 py-4 text-[15px] leading-relaxed text-slate-800">
+                {r.note}
+              </p>
+            )}
+
+            <h3 class="mt-10 text-[18px] font-bold text-slate-900">Sırayla yapacakların</h3>
+            <ol class="mt-4 border-t border-slate-200">
+              {r.steps.map((s, i) => (
+                <li class="border-b border-slate-200">
+                  <a href={s.href} class="group flex items-center gap-4 py-4">
+                    <span class="num flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-brand-600 bg-white text-[15px] font-bold text-brand-700" aria-hidden="true">{i + 1}</span>
+                    <span class="min-w-0 flex-1">
+                      <span class="block text-[17px] font-semibold text-slate-900 group-hover:text-brand-700 transition">{s.title}</span>
+                      <span class="block mt-0.5 text-[14px] text-slate-600">{s.blurb}</span>
+                    </span>
+                    <span class="text-[14px] font-semibold text-brand-700" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <button type="button" data-restart class="inline-flex h-11 items-center rounded-xl border border-slate-300 bg-white px-5 text-[15px] font-semibold text-slate-900 hover:border-slate-900 transition">
+                Baştan başla
+              </button>
+              <button type="button" data-copy class="inline-flex h-11 items-center rounded-xl px-3 text-[15px] font-semibold text-brand-700 hover:text-brand-800">
+                Bu sonucun bağlantısını kopyala
+              </button>
+            </div>
+            <p class="mt-6 text-[13px] text-slate-500">
+              Bu sonuç bilgilendirme amaçlıdır, mali danışmanlık yerine geçmez.
+            </p>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .wz-panel:not([hidden]) {
+    animation: wz-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes wz-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wz-panel:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-wizard]');
+  if (root) {
+    const panels = new Map<string, HTMLElement>();
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach((p) => {
+      panels.set(p.dataset.step ?? '', p);
+    });
+    const first = root.querySelector<HTMLElement>('[data-step]')?.dataset.step ?? '';
+    const trail = root.querySelector<HTMLElement>('[data-trail]');
+    const trailList = root.querySelector<HTMLElement>('[data-trail-list]');
+    // Each entry: the question that was answered and the answer's label.
+    let path: { step: string; label: string }[] = [];
+    let current = first;
+
+    const renderTrail = () => {
+      if (!trail || !trailList) return;
+      trail.hidden = path.length === 0;
+      trailList.replaceChildren(
+        ...path.map((entry, i) => {
+          const li = document.createElement('li');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 text-[13px] font-medium text-slate-700 hover:border-slate-900 hover:text-slate-900 transition';
+          btn.textContent = entry.label;
+          btn.setAttribute('aria-label', `${entry.label}: bu cevabı değiştir`);
+          btn.addEventListener('click', () => {
+            path = path.slice(0, i);
+            show(entry.step, true);
+          });
+          li.append(btn);
+          return li;
+        })
+      );
+    };
+
+    const show = (id: string, focus: boolean) => {
+      const panel = panels.get(id);
+      if (!panel) return;
+      panels.forEach((p) => {
+        p.hidden = p !== panel;
+      });
+      current = id;
+      renderTrail();
+      const isResult = panel.hasAttribute('data-result');
+      history.replaceState(null, '', isResult ? `#${id}` : location.pathname);
+      if (isResult) {
+        (window as any).plausible?.('Wizard Result', { props: { result: id } });
+      }
+      if (focus) panel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: false });
+    };
+
+    root.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      const option = target.closest<HTMLElement>('[data-next]');
+      if (option) {
+        path.push({ step: current, label: option.dataset.label ?? '' });
+        show(option.dataset.next ?? first, true);
+        return;
+      }
+      if (target.closest('[data-restart]')) {
+        path = [];
+        show(first, true);
+        return;
+      }
+      const copy = target.closest<HTMLElement>('[data-copy]');
+      if (copy) {
+        navigator.clipboard?.writeText(location.href).then(() => {
+          copy.textContent = 'Bağlantı kopyalandı';
+        });
+      }
+    });
+
+    // A shared link opens straight on its result.
+    const fromHash = location.hash.slice(1);
+    if (fromHash && panels.get(fromHash)?.hasAttribute('data-result')) {
+      show(fromHash, false);
+    }
+  }
+</script>

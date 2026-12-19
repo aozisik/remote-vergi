@@ -3,7 +3,7 @@ import { OGImageRoute } from 'astro-og-canvas';
 
 const pages: Record<string, { title: string; description: string }> = {
   index: {
-    title: 'Yurt dışına çalışanlar için vergi hesaplayıcı',
+    title: 'Yurt dışı geliri olanlar için vergi hesaplayıcı',
     description:
       '2026 mevzuatına göre %100 hizmet ihracatı kazanç istisnası, YMM tasdik raporu ve net kazanç hesaplayıcı.',
   },

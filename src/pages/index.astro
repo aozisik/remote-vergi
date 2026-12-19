@@ -143,31 +143,64 @@ const dateModified = '2026-05-07';
   />
 
   <!-- Hero: ask what they need, the NerdWallet way -->
-  <section class="hero relative overflow-hidden">
+  <section class="hero-top relative isolate overflow-hidden bg-slate-950">
+    <!-- Full-bleed looping clip from home (ferry, Galata, a café desk), darkened so the
+         text stays readable. The still shows until (or instead of) the video. -->
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <img
+        src="/images/hero-istanbul.webp"
+        alt=""
+        width="960"
+        height="540"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <video
+        data-hero-video="/video/hero-istanbul.mp4"
+        muted
+        loop
+        playsinline
+        preload="none"
+        class="absolute inset-0 h-full w-full object-cover"
+      ></video>
+      <div class="hero-shade absolute inset-0"></div>
+    </div>
     <div class="max-w-6xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-14 md:pb-20 grid gap-12 lg:gap-10 xl:gap-16 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] lg:items-center">
       <div>
-        <p class="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-white/80 border border-brand-100 text-[13px] font-semibold text-brand-700">
-          <span class="w-1.5 h-1.5 rounded-full bg-gain-600" aria-hidden="true"></span>
+        <p class="inline-flex items-center gap-2 h-8 px-3 rounded-full bg-white/10 border border-white/25 text-[13px] font-semibold text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-gain-100" aria-hidden="true"></span>
           2026 mevzuatına göre güncel
         </p>
-        <h1 class="mt-5 text-[clamp(2.25rem,1.2rem+2.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] text-slate-900">
-          <span class="md:block">Yurt dışına çalışanlar için</span>
+        <h1 class="mt-5 text-[clamp(2.25rem,1.2rem+2.6vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.03em] text-white">
+          <span class="md:block">Yurt dışı geliri olanlar için</span>
           <span class="relative inline-block">
             vergi
-            <svg class="pen-underline absolute left-0 -bottom-2 w-full h-4 text-brand-500" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="pen-underline absolute left-0 -bottom-2 w-full h-4 text-brand-400" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true">
               <path d="M3 11c38-6 92-9 194-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path>
             </svg>
           </span>
           rehberi
         </h1>
-        <p class="mt-5 max-w-2xl text-[17px] md:text-[18px] leading-relaxed text-slate-700">
-          Türkiye'den yabancı şirketlere çalışan yazılımcılar, uygulama ve oyun
-          geliştiricileri şirket kurmayı, fatura kesmeyi ve vergisini
-          hesaplamayı burada bulur.
+        <p class="mt-5 max-w-2xl text-[17px] md:text-[18px] leading-relaxed text-slate-100">
+          Türkiye'de yaşayıp geliri yurt dışından gelenler için: yazılım ve
+          tasarım hizmeti satanlar, SaaS yapanlar, uygulama ve oyun
+          geliştiricileri. Şirket kurmayı, fatura kesmeyi ve vergini
+          hesaplamayı burada bulursun.
         </p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href="/buradan-basla/"
+            class="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-600 px-6 text-[16px] font-semibold text-white hover:bg-brand-700 transition"
+          >
+            Buradan başla
+            <span aria-hidden="true">→</span>
+          </a>
+          <span class="text-[15px] text-slate-200">Birkaç soruyla sana uyan yolu bul.</span>
+        </div>
 
         <form class="mt-8 max-w-xl" data-hero-search role="search">
-          <label for="hero-q" class="block text-[15px] font-semibold text-slate-900 mb-2">
+          <label for="hero-q" class="block text-[15px] font-semibold text-white mb-2">
             Aklındaki soruyu yaz
           </label>
           <div class="flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-[0_8px_30px_-12px_oklch(0.21_0.016_25/0.25)] focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-100 transition">
@@ -188,17 +221,18 @@ const dateModified = '2026-05-07';
           </div>
         </form>
         <div class="mt-4 flex flex-wrap gap-2 max-w-xl">
-          <span class="text-[14px] text-slate-600 mr-1 self-center">Sık sorulanlar:</span>
+          <span class="text-[14px] text-slate-200 mr-1 self-center">Sık sorulanlar:</span>
           <a href="/sahis-sirketi-maliyet/" class="chip">Bağ-Kur ne kadar?</a>
           <a href="/302-11-1-a-fatura-ornegi/" class="chip">Faturayı nasıl keserim?</a>
-          <a href="/sahis-sirketi/" class="chip">Şirket açmalı mıyım?</a>
+          <a href="/sirket-acmali-miyim/" class="chip">Şirket açmalı mıyım?</a>
           <a href="/hizmet-ihracati-istisnasi/" class="chip">%100 istisna kimlere?</a>
+          <a href="/vergi-istisnalari/" class="chip">Hangi istisnalar var?</a>
         </div>
       </div>
 
       <!-- Illustrated invoice: what the whole site helps you do -->
       <div class="relative mx-auto w-full max-w-[400px] lg:max-w-none mb-20" aria-hidden="true">
-        <div class="invoice relative rounded-3xl bg-white border border-slate-200 p-6 md:p-7 shadow-[0_30px_60px_-30px_oklch(0.21_0.016_25/0.35)] rotate-[-2deg]">
+        <div class="invoice relative rounded-3xl bg-white p-6 md:p-7 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] rotate-[-2deg]">
           <div class="flex items-start justify-between">
             <div>
               <p class="text-[12px] font-semibold text-slate-500">e-Arşiv Fatura</p>
@@ -220,7 +254,7 @@ const dateModified = '2026-05-07';
             Ödeme Türkiye'deki hesaba geldi
           </div>
         </div>
-        <div class="sticker absolute -bottom-24 right-0 md:-right-4 rotate-[4deg] rounded-2xl bg-slate-900 text-white px-5 py-4 shadow-xl">
+        <div class="sticker absolute -bottom-24 right-0 md:-right-4 rotate-[4deg] rounded-2xl ring-1 ring-white/20 bg-slate-900 text-white px-5 py-4 shadow-xl">
           <p class="text-[12px] text-slate-300">Bu kazanca gelir vergisi</p>
           <p class="num text-[28px] font-semibold leading-none mt-1 text-gain-100">%0</p>
           <p class="text-[11px] text-slate-400 mt-1">şartlar sağlanırsa</p>
@@ -284,6 +318,43 @@ const dateModified = '2026-05-07';
     </ul>
   </section>
 
+  <!-- Guided start, with a photo from home -->
+  <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
+    <div class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white md:grid-cols-[5fr_7fr]">
+      <figure class="relative min-h-[240px] md:min-h-[380px]">
+        <img
+          src="/images/bogaz-koprusu.webp"
+          alt="Havadan Boğaz Köprüsü ve iki yakadaki İstanbul"
+          width="900"
+          height="1200"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover object-[50%_60%]"
+        />
+        <figcaption class="absolute bottom-3 left-3 rounded-full bg-slate-900/70 px-3 py-1 text-[12px] text-white">
+          Fotoğraf: Doğukan Bilgin, Pexels
+        </figcaption>
+      </figure>
+      <div class="flex flex-col justify-center p-7 md:p-12">
+        <h2 class="text-[28px] md:text-[36px] font-bold leading-[1.1] tracking-[-0.02em] text-slate-900">
+          Hangi yol sana uyuyor?
+        </h2>
+        <p class="mt-4 max-w-xl text-[17px] leading-relaxed text-slate-700">
+          Şirket gerekip gerekmediği ve hangi istisnanın geçerli olduğu gelirinin
+          kaynağına göre değişir. Birkaç soruya cevap ver, sırayla ne yapacağını gör.
+        </p>
+        <div class="mt-7">
+          <a
+            href="/buradan-basla/"
+            class="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-600 px-6 text-[16px] font-semibold text-white hover:bg-brand-700 transition"
+          >
+            Buradan başla
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Personas -->
   <section class="max-w-6xl mx-auto px-5 md:px-8 pt-16 md:pt-24">
     <div class="rounded-[2rem] bg-slate-900 text-white p-7 md:p-12">
@@ -322,6 +393,14 @@ const dateModified = '2026-05-07';
       <p class="mt-2 text-[17px] text-slate-600">
         Aylık döviz gelirini gir. Bağ-Kur, mali müşavir, damga vergisi ve
         gerekiyorsa YMM dahil yıllık net kazancını gösterelim.
+      </p>
+      <p class="mt-3 text-[15px] leading-relaxed text-slate-700">
+        Bu hesap şahıs şirketi ve %100 kazanç indirimi içindir: yazılım,
+        tasarım, mühendislik gibi kanunda sayılan işler. Uygulama ya da sosyal
+        medya gelirin varsa
+        <a href="/20b-istisnasi/#hesaplayici" class="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4">20/B hesaplayıcıya</a>
+        bak. Çeviri, danışmanlık gibi listede olmayan işlerde indirim yok, bu
+        rakam sana uymaz.
       </p>
     </div>
     <Calculator />
@@ -366,7 +445,7 @@ const dateModified = '2026-05-07';
       <li class="rate">
         <p class="rate-label">Uygulama geliri özel hesap sınırı</p>
         <p class="rate-value"><Fact name="uygulamaOzelHesapLimiti" /></p>
-        <p class="rate-note">App Store ve Google Play için %15 stopaj yolunun yıllık üst sınırı.</p>
+        <p class="rate-note">App Store ve Google Play için <a href="/20b-istisnasi/" class="underline underline-offset-2">%15 stopaj yolunun</a> yıllık üst sınırı.</p>
       </li>
     </ul>
     <p class="mt-4 text-[13px] text-slate-500">
@@ -483,14 +562,15 @@ const dateModified = '2026-05-07';
           >1 Ocak 2026'dan sonra işe başlayanlar için Bağ-Kur prim desteği
           kalktı.</strong
         > %100 hizmet ihracatı indiriminden yararlananlara ek avantaj
-        sağlamadığı için bu istisna hesaplayıcıda yok.
+        sağlamadığı için bu istisna hesaplayıcıda yok. Şartlar:
+        <a href="/genc-girisimci-istisnasi/">genç girişimci istisnası</a>.
       </p>
 
       <h3>2026 oran ve limitleri</h3>
       <ul>
         <li>Hizmet ihracatı kazanç istisnası: <strong><Fact name="hizmetIhracatiIndirimi" /></strong></li>
         <li>YMM tasdik raporu zorunluluk eşiği: <Fact name="ymmIndirimEsigi" /></li>
-        <li>Genç girişimci kazanç istisnası: <Fact name="gencGirisimciIstisnasi" /></li>
+        <li><a href="/genc-girisimci-istisnasi/">Genç girişimci kazanç istisnası</a>: <Fact name="gencGirisimciIstisnasi" /></li>
         <li>Bağ-Kur primi (asgari, aylık): ~<Fact name="bagkurAsgariAylik" /></li>
         <li>SMMM aylık asgari (TÜRMOB, İstanbul, serbest meslek defteri): <Fact name="smmmAsgariAylik" /></li>
         <li>Gelir vergisi dilim aralığı: <Fact name="gelirVergisiEnDusukDilim" /> ile <Fact name="gelirVergisiEnYuksekDilim" /></li>
@@ -543,6 +623,20 @@ const dateModified = '2026-05-07';
     }
 
     // Hero question box: hands the query to the site search dialog.
+    // Hero clip: only fetched when motion is welcome and data is not being saved.
+    const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+    const saveData = (navigator as any).connection?.saveData === true;
+    if (heroVideo && !saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Start only after the page itself has finished loading.
+      const start = () => {
+        heroVideo.src = heroVideo.dataset.heroVideo ?? '';
+        heroVideo.addEventListener('playing', () => heroVideo.setAttribute('data-playing', ''), { once: true });
+        heroVideo.play().catch(() => {});
+      };
+      if (document.readyState === 'complete') start();
+      else window.addEventListener('load', start, { once: true });
+    }
+
     document.querySelector<HTMLFormElement>('[data-hero-search]')?.addEventListener('submit', (event) => {
       event.preventDefault();
       const q = new FormData(event.currentTarget as HTMLFormElement).get('q');
@@ -551,11 +645,35 @@ const dateModified = '2026-05-07';
   </script>
 
   <style>
+    /* Closing call-to-action block further down the page. */
     .hero {
       background:
-        radial-gradient(60rem 30rem at 85% -10%, oklch(0.93 0.045 20 / 0.9), transparent 60%),
-        radial-gradient(40rem 26rem at -10% 110%, oklch(0.94 0.04 165 / 0.7), transparent 60%),
-        oklch(0.975 0.012 30);
+        radial-gradient(60rem 30rem at 85% -10%, oklch(0.94 0.05 22 / 0.55), transparent 60%),
+        radial-gradient(40rem 26rem at -10% 110%, oklch(0.95 0.045 165 / 0.45), transparent 60%),
+        oklch(0.982 0.003 262);
+    }
+    /* Darkens the hero clip: heavier on the text side, lighter toward the right. */
+    .hero-shade {
+      background:
+        linear-gradient(90deg, oklch(0.14 0.02 262 / 0.9) 0%, oklch(0.14 0.02 262 / 0.78) 45%, oklch(0.14 0.02 262 / 0.5) 100%),
+        linear-gradient(180deg, transparent 60%, oklch(0.14 0.02 262 / 0.55) 100%);
+    }
+    .hero-top video {
+      opacity: 0;
+      transition: opacity 600ms ease;
+    }
+    .hero-top video[data-playing] {
+      opacity: 1;
+    }
+    .hero-top .chip {
+      background: rgb(255 255 255 / 0.1);
+      border-color: rgb(255 255 255 / 0.3);
+      color: white;
+    }
+    .hero-top .chip:hover {
+      background: rgb(255 255 255 / 0.2);
+      border-color: white;
+      color: white;
     }
     .chip {
       display: inline-flex;
@@ -564,26 +682,26 @@ const dateModified = '2026-05-07';
       padding: 0 0.9rem;
       border-radius: 999px;
       background: white;
-      border: 1px solid oklch(0.91 0.007 25);
+      border: 1px solid oklch(0.91 0.007 262);
       font-size: 14px;
       font-weight: 500;
-      color: oklch(0.27 0.016 25);
+      color: oklch(0.27 0.016 262);
       transition: border-color 150ms ease, color 150ms ease;
     }
     .chip:hover {
       border-color: oklch(0.79 0.1 26);
-      color: oklch(0.45 0.17 26);
+      color: oklch(0.47 0.19 27);
     }
     .rate {
       border-radius: 1.5rem;
       background: white;
-      border: 1px solid oklch(0.91 0.007 25);
+      border: 1px solid oklch(0.91 0.007 262);
       padding: 1.5rem;
     }
     .rate-label {
       font-size: 14px;
       font-weight: 600;
-      color: oklch(0.42 0.016 25);
+      color: oklch(0.42 0.016 262);
     }
     .rate-value {
       margin-top: 0.5rem;
@@ -591,19 +709,19 @@ const dateModified = '2026-05-07';
       line-height: 1.1;
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: oklch(0.21 0.016 25);
+      color: oklch(0.18 0.022 262);
     }
     .rate-unit {
       margin: 0 0.35rem;
       font-size: 1rem;
       font-weight: 500;
-      color: oklch(0.52 0.014 25);
+      color: oklch(0.52 0.014 262);
     }
     .rate-note {
       margin-top: 0.75rem;
       font-size: 14px;
       line-height: 1.55;
-      color: oklch(0.42 0.016 25);
+      color: oklch(0.42 0.016 262);
     }
     .pen-underline path {
       stroke-dasharray: 400;
